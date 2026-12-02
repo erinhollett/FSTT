@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSTT® Curriculum</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #133b32;
+      --forest: #0b352d;
+      --paper: #fcfcf7;
+      --mint: #eef3e9;
+      --lime: #daee8d;
+      --line: #c8d6cc;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, ul { margin: 0 }
+    body { line-height: 1.6 }
+    a { color: inherit; text-underline-offset: .2em }
+    a:hover { text-decoration-thickness: 2px }
+    :focus-visible { outline: 3px solid #ce8628; outline-offset: 4px }
+    :target { scroll-margin-top: 1.5rem }
+    .wrap { width: min(90%, 82rem); margin-inline: auto }
+    .bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem }
+    nav { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); align-items: center; font-size: .94rem; font-weight: 550 }
+    nav a { text-decoration: none }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: #497b4a; text-decoration-thickness: 2px; text-underline-offset: .5rem }
+    #menu { display: none }
+
+    h2 { line-height: 1.08; text-wrap: balance }
+    h2 { font-size: clamp(1.75rem, 3.1vw, 3.15rem); letter-spacing: -.045em }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      color: var(--paper);
+      background: var(--forest);
+    }
+    .hero-copy {
+      display: grid;
+      align-content: center;
+      grid-template-columns: 47%;
+      min-height: clamp(21rem, 32vw, 32rem);
+      padding-block: clamp(2.6rem, 5vw, 5.2rem);
+    }
+    .hero p { margin-top: 1.3rem; max-width: 49ch; font-size: clamp(1rem,1.3vw,1.18rem) }
+    .hero-photo {
+      border-radius: 0;
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 59%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      mask-image: linear-gradient(to right, transparent, #0003 12%, #000c 34%, #000 52%);
+    }
+    @media (max-width: 760px) {
+      .hero-copy {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-block: 2.5rem 0;
+      }
+      .hero-photo {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: clamp(13rem, 50vw, 21rem);
+        mask-image: linear-gradient(to bottom, transparent, #000b 20%, #000 40%);
+      }
+    }
+    .section { padding-block: clamp(2.75rem,5vw,5.3rem) }
+    .columns { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.4fr); gap: clamp(2rem,6vw,7rem); align-items: start }
+    .columns h2 { max-width: 17ch }
+    .columns p, .steps { max-width: 76ch }
+    p + p { margin-top: 1rem }
+    table { width: 100%; border-spacing: 0; margin-top: clamp(2rem,4vw,4rem); text-align: left }
+    caption { caption-side: top; text-align: left; padding-bottom: 1rem; font-size: 1.15rem; font-weight: 600 }
+    th, td { border-top: 1px solid var(--line); padding: 1.15rem clamp(.85rem,2vw,2rem); vertical-align: top }
+    tbody tr:last-child > * { border-bottom: 1px solid var(--line) }
+    .ordinal {
+      width: 5%;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    th { width: 31%; font-size: 1.1rem; line-height: 1.35 }
+    .overview { background: var(--mint); border-block: 1px solid var(--line) }
+    .steps { margin: 1.6rem 0 0; padding-left: 1.6rem }
+    .steps li { border-top: 1px solid var(--line); padding: .9rem 0 .9rem .35rem }
+    .ordinal, .steps li::marker { font-weight: 700; color: #436847 }
+    .curriculum-resources { background: #fff }
+    .resource-columns {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: 1rem clamp(2rem, 4vw, 4rem);
+    }
+    .resource-columns section {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      align-items: start;
+    }
+    #adapt-curriculum-title { text-wrap: wrap }
+    .resource { font-weight: 600 }
+    @media (max-width: 900px) { nav { gap: 1rem } }
+    @media (max-width: 680px) {
+      .wrap { width: 89% }
+      .bar { min-height: 60px; flex-wrap: wrap; gap: 0 }
+      #menu { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; border: 0; background: transparent }
+      #menu b { width: 24px; height: 2px; background: var(--ink) }
+      nav { display: none; width: 100%; padding: .65rem 0 1.25rem; flex-wrap: wrap; gap: 1.15rem }
+      #menu[aria-expanded="true"] + nav { display: flex }
+
+      .columns { grid-template-columns: 1fr; gap: 1.4rem }
+      .columns h2 { max-width: none }
+      .resource-columns { grid-template-columns: 1fr; row-gap: 2rem }
+      .resource-columns section { grid-row: auto; grid-template-rows: auto; gap: .85rem }
+      tr { display: grid; grid-template-columns: 2.7rem 1fr; padding: 1rem .75rem; border-top: 1px solid var(--line) }
+      th, td, tbody tr:last-child > * { width: auto; padding: 0; border: 0 }
+      .ordinal { grid-row: span 2 }
+      th { align-self: center }
+      td:last-child { grid-column: 2; padding-top: .4rem }
+    }
+
+    .practice-photo { margin: 1.25rem 0 0 }
+    .lab-layout { grid-template-areas: "gallery copy" }
+    .lab-gallery { grid-area: gallery }
+    .lab-copy { grid-area: copy }
+    .lab-copy h2 { max-width: none; margin-bottom: 1rem }
+    @media (max-width: 680px) {
+      .lab-layout { grid-template-areas: "copy" "gallery" }
+    }
+    .photo-gallery img { display: block; width: 100%; height: auto }
+    .photo-gallery img[hidden] { display: none }
+    .practice-photo .gallery-stage img { aspect-ratio: 4 / 3; object-fit: contain }
+    .gallery-picker {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: .4rem;
+      margin-top: .55rem;
+    }
+    .gallery-picker button { min-height: 44px; padding: 3px; border: 2px solid transparent; background: transparent; cursor: pointer }
+    .gallery-picker button[aria-pressed="true"] { border-color: var(--ink) }
+    .gallery-picker button:hover { background: var(--mint) }
+    .practice-photo .gallery-picker img { aspect-ratio: 4 / 3; object-fit: cover }
+  </style>
+  <link rel="stylesheet" href="fstt-brand.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="FSTT® Home">
+        <img src="media/fstt-logo.png" width="450" height="197" alt="FSTT® – Force Sensing Table Technology">
+      </a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><b></b><b></b></button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="FSTT%20System.html">The System</a><a href="FSTT%20Packages.html">Packages</a><a href="#curriculum" aria-current="page">Curriculum</a><span>Research</span><a href="FSTT%20History.html">History</a><a href="FSTT%20Contact%20Us.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main id="curriculum">
+    <section class="hero">
+      <div class="wrap hero-copy">
+        <h1>FSTT® <em>Curriculum</em></h1>
+        <p>FSTT® is integrated into CMCC&#x27;s core curriculum, supporting the development of manual therapy skills before students enter their clinical internship.</p>
+      </div>
+      <img class="hero-photo" src="media/curriculum-lab-practice.webp" width="1600" height="1067"
+           alt="A group watches a participant practise on a training mannequin in the FSTT lab.">
+    </section>
+    <section class="section wrap">
+      <div class="columns lab-layout">
+        <div class="lab-copy">
+          <h2>The Treatment Skills Development Lab</h2>
+          <p>Part of CMCC&#x27;s Simulation Lab, the Treatment Skills Development Lab combines FSTT® tables, Human Analogue Mannequins (HAM®), and video feedback to support hands-on learning. Our expert instructors guide students through mobilization and manipulation procedures to help them develop and refine their technique.</p>
+          <p>Recorded force-time profiles provide instantaneous and objective feedback on student force application and timing, which can be compared between attempts to examine their consistency. Our students and instructors review these measurements alongside observation of positioning and technique to identify what to practice next.</p>
+          <p>Students complete two scheduled lab experiences per undergraduate year, for a total of six before entering clinical training. Scheduled lab sessions accommodate up to 30 students and are typically led by two instructors. Daily access to the laboratory outside scheduled sessions also provides opportunities for open practice.</p>
+        </div>
+        <div class="lab-gallery photo-gallery" data-picker-label="Choose a lab photograph">
+            <img width="1200" height="800" loading="lazy" decoding="async" alt="A row of FSTT tables faces wall monitors, with training mannequins stored between the screens." src="media/lab-front-view.webp">
+            <img width="1200" height="800" loading="lazy" decoding="async" alt="A mannequin torso rests on a treatment table beside workstations displaying force curves." src="media/lab-workstations.webp">
+            <img width="1200" height="800" loading="lazy" decoding="async" alt="An angled view across the lab shows treatment tables arranged in front of the computer stations." src="media/lab-tables.webp">
+          </div>
+      </div>
+      <table>
+        <caption>The six experiences cover different spinal regions and procedure positions:</caption>
+        <tbody>
+            <tr><td class="ordinal">1.</td><th scope="row">Prone thoracic procedures</th><td>Focusing on the mid-back techniques where a patient is face down: Introduce palpation skills, fundamental concepts of manipulation, including preload and thrust; practicing consistent preload and modulation of forces</td></tr>
+            <tr><td class="ordinal">2.</td><th scope="row">Side posture procedures</th><td>Focusing on low-back techniques where a patient is on their side: Introducing mechanics of side-posture procedures, setup, and practicing strategies for for production</td></tr>
+            <tr><td class="ordinal">3.</td><th scope="row">Cervical spine procedures</th><td>Focusing on cervical spine techniques where the patient is face-up: Introducing fundamentals of cervical spine procedures, including setup, body positioning, and force modulation</td></tr>
+            <tr><td class="ordinal">4.</td><th scope="row">Cervical-thoracic procedures</th><td>Focusing on the area where the neck meets the upper back. Review of alternative approaches and techniques to producing an effective and efficient setup and thrust.</td></tr>
+            <tr><td class="ordinal">5.</td><th scope="row">Multi-region – Force-time symmetry</th><td>Focus on all regions of the spine, including both sides. Practice to ensure consistent delivery of techniques to both sides of a patient.</td></tr>
+            <tr><td class="ordinal">6.</td><th scope="row">Multi-region – Force-time modulation</th><td>Focus on all regions of the spine. Building upon the previous lab, this focuses on increasing the range of forces that a person can provide, including lower and higher.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="section overview">
+      <div class="wrap columns">
+        <div>
+          <h2>Curriculum Overview</h2>
+          <div class="practice-photo photo-gallery" data-picker-label="Choose a curriculum practice photograph">
+            <div class="gallery-stage">
+              <img width="1001" height="722" loading="lazy" decoding="async" alt="Four views show a practitioner positioning a mannequin on its side, back and front and placing hands on its head and torso." src="media/mannequin-practice.webp">
+              <img width="1111" height="774" loading="lazy" decoding="async" alt="An instructor demonstrates a technique with a participant lying face down on a treatment table." src="media/curriculum-instructor-demonstration.webp">
+              <img width="1200" height="896" loading="lazy" decoding="async" alt="A practitioner demonstrates hand placement on the back of a participant lying face down." src="media/curriculum-participant-practice.webp">
+              <img width="886" height="779" loading="lazy" decoding="async" alt="A practitioner supports the head of a training mannequin lying on its back on a treatment table." src="media/curriculum-mannequin-demonstration.webp">
+            </div>
+          </div>
+        </div>
+        <div>
+          <p>Instructors at CMCC organize learning into blocks of theory, practice, and reflection, focusing exclusively on Diversified Technique. Students develop individual skills before working towards progressively more complex force-time targets, eventually graduating to supervised practice with volunteer simulated patients.</p>
+          <ol class="steps">
+            <li><strong>Establish preload:</strong> Students explore how different hand contacts, practitioner positioning, and table positioning affect preload and displacement of the HAM®. Through this, they develop their palpation skills and finding preload consistently.</li>
+            <li><strong>Coordinate timing:</strong> Once students can consistently find preload, the next step is to achieve consistent timing to initiate a high-velocity, low-amplitude (HVLA) thrust from the appropriate preloaded position. They practice coordinating preload and thrust initiation on the mannequin.</li>
+            <li><strong>Develop force control:</strong> Students use measured feedback and coaching to practice delivering a target peak force and learn how to modulate their force by using their mass and different strategies for delivering a thrust that is consistently accurate.</li>
+            <li><strong>Progress to supervised volunteer practice:</strong> After demonstrating the required skills on mannequins, students apply the foundational knowledge and skills gained in their technique labs, repeating the learning sequence with peers under supervised instruction.</li>
+            <li><strong>Patient Outcomes:</strong> After progressing to their internship year, students apply what they have learned in a real clinic setting under clinician supervision. To refine their technique and get feedback, students work with instructors using the FSTT® system as feedback to identify potential errors and improve their performance.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <div class="section curriculum-resources">
+      <div class="wrap resource-columns">
+        <section aria-labelledby="continuing-education-title">
+          <h2 id="continuing-education-title">Continuing Education</h2>
+          <p>CMCC’s FSTT® continuing education courses provide practitioners with potentially new perspectives to spinal manipulation as well as opportunities to review and refine their manual therapy skills using objective feedback. Participants set individual learning goals, practice with feedback, and compare recorded attempts to identify changes in performance and areas for further development.</p>
+        </section>
+        <section aria-labelledby="adapt-curriculum-title">
+          <h2 id="adapt-curriculum-title">Adapt FSTT® to Your Curriculum</h2>
+          <div>
+            <p>Explore CMCC&#x27;s approach to sequencing theory, hands-on practice, feedback, and reflection using FSTT®. These sample lesson plans provide a flexible framework that educators can adapt to the procedures, learner needs, and teaching objectives within their own curriculum.</p>
+            <p class="resource"><a href="FSTT%20Sample%20Lesson%20Plans.pdf" target="_blank" rel="noopener">Sample Lessons Plan Package ↗</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const menu = document.getElementById("menu");
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    document.getElementById("nav").addEventListener("click", event => {
+      if (event.target.closest("a")) menu.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        menu.setAttribute("aria-expanded", "false");
+        menu.focus();
+      }
+    });
+  
+
+    document.querySelectorAll(".photo-gallery").forEach(gallery => {
+      const views = Array.from(gallery.querySelectorAll("img"));
+      const picker = document.createElement("div");
+      picker.className = "gallery-picker";
+      picker.setAttribute("role", "group");
+      picker.setAttribute("aria-label", gallery.dataset.pickerLabel);
+      views.forEach((view, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", view.alt);
+        button.setAttribute("aria-pressed", String(index === 0));
+        const thumbnail = view.cloneNode(false);
+        thumbnail.alt = "";
+        button.append(thumbnail);
+        button.addEventListener("click", () => {
+          views.forEach((image, i) => {
+            image.hidden = i !== index;
+            picker.children[i].setAttribute("aria-pressed", String(i === index));
+          });
+        });
+        picker.append(button);
+        view.hidden = index !== 0;
+      });
+      gallery.append(picker);
+    });
+  </script>
+</body>
+</html>

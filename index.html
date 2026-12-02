@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Force Sensing Table Technology (FSTT®)</title>
+    <style>
+      /* Base styles */
+      :root {
+        --ink: #133b32;
+        --dark: #0b352d;
+        --paper: #fcfcf7;
+        --accent: #daee8d;
+        --line: #c8d6cc;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        font-size: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body,
+      figure,
+      p,
+      h1,
+      h2,
+      ul {
+        margin: 0;
+      }
+
+      body {
+        line-height: 1.58;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      iframe:focus-visible {
+        outline: 3px solid #d18319;
+        outline-offset: 5px;
+      }
+
+      .wrap {
+        width: min(90%, 82rem);
+        margin-inline: auto;
+      }
+
+      /* Header and navigation */
+      .bar {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      nav {
+        display: flex;
+        gap: clamp(1.2rem, 2.5vw, 2.8rem);
+        align-items: center;
+        font-size: .94rem;
+        font-weight: 550;
+      }
+
+      nav a {
+        text-decoration: none;
+        position: relative;
+      }
+
+      nav a[aria-current="page"]:after {
+        position: absolute;
+        content: "";
+        bottom: -.45rem;
+        height: 2px;
+        background: #497b4a;
+        left: 0;
+        right: 0;
+      }
+
+      #menu {
+        display: none;
+      }
+
+      /* Hero */
+      .hero {
+        color: var(--paper);
+        background: radial-gradient(ellipse at 78% 59%, #1c5442 0%, #103e33 32%, var(--dark) 69%);
+        overflow: hidden;
+      }
+
+      .hero-grid {
+        min-height: clamp(32rem, 43vw, 40rem);
+        display: grid;
+        grid-template-columns: 1.01fr .99fr;
+        position: relative;
+        align-items: center;
+      }
+
+      .hero-copy {
+        padding: 3.8rem 0 4.5rem;
+        z-index: 1;
+      }
+
+      .tagline {
+        margin-top: 1.2rem;
+        max-width: 36ch;
+        color: var(--accent);
+        font: italic clamp(1.35rem, 2.1vw, 2rem)/1.28 Georgia, serif;
+        text-wrap: balance;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem 1.4rem;
+        margin-top: 2.3rem;
+      }
+
+      .actions a {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: .65rem;
+        font-size: .95rem;
+        font-weight: 600;
+        min-height: 45px;
+      }
+
+      .primary {
+        background: var(--accent);
+        color: var(--dark);
+        padding: .65rem 1.2rem;
+        border-radius: 4px;
+      }
+
+      .primary:hover {
+        background: #effaad;
+      }
+
+      .secondary:hover {
+        text-decoration: underline;
+      }
+
+      .secondary i {
+        width: 21px;
+        height: 21px;
+        border-radius: 50%;
+        border: 1px solid #9abeab;
+        display: grid;
+        place-items: center;
+      }
+
+      .secondary i:after {
+        content: "";
+        border-left: 7px solid currentColor;
+        border-block: 4px solid transparent;
+        margin-left: 2px;
+      }
+
+      .art {
+        position: relative;
+        isolation: isolate;
+        width: 108%;
+        margin-left: -3%;
+      }
+
+      .art:before {
+        content: "";
+        position: absolute;
+        inset: 0 -4%;
+        background-image: radial-gradient(#a9d1a344 1px, transparent 1.3px);
+        background-size: 20px 20px;
+        mask-image: radial-gradient(ellipse, #000 20%, transparent 73%);
+        z-index: -1;
+      }
+
+      .art img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Introduction and training video */
+      .intro {
+        padding-block: clamp(3rem, 5vw, 5rem);
+      }
+
+      .prose {
+        max-width: 76ch;
+        margin-inline: auto;
+      }
+
+      .prose p,
+      .roles p,
+      .reach p {
+        font-size: 1.055rem;
+        line-height: 1.68;
+      }
+
+      .prose p + p {
+        margin-top: 1.3rem;
+      }
+
+      .prose p:first-child:first-letter {
+        font-family: Georgia, serif;
+        float: left;
+        font-size: 4.1rem;
+        line-height: .78;
+        margin: .15em .09em 0 0;
+        color: #2f6551;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(2rem, 4vw, 4rem);
+      }
+
+      #training-video {
+        scroll-margin-top: 1.5rem;
+      }
+
+      #training-title {
+        margin-bottom: 1rem;
+        font: 500 clamp(1.75rem, 2.5vw, 2.5rem)/1.12 Georgia, serif;
+        letter-spacing: -.035em;
+      }
+
+      .training-player {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        background: #101410;
+      }
+
+      @media (max-width: 850px) {
+        .intro {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        #training-video {
+          width: 100%;
+          max-width: 76ch;
+          margin-inline: auto;
+        }
+      }
+
+      /* Audience sections */
+      .audiences {
+        background: #edf2e8;
+        border-block: 1px solid #dce4d5;
+      }
+
+      .roles {
+        --half-gap: 2.3rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding-block: 4rem;
+        gap: calc(2 * var(--half-gap));
+      }
+
+      .roles article + article {
+        position: relative;
+      }
+
+      .roles article + article::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        left: calc(-1 * var(--half-gap));
+        border-left: 1px solid #bdcbbf;
+      }
+
+      h2,
+      .media-articles h3 {
+        font-size: clamp(1.65rem, 2.55vw, 2.55rem);
+        font-weight: 550;
+        letter-spacing: -.045em;
+        line-height: 1.15;
+      }
+
+      .roles h2 {
+        margin: 1.2rem 0 .9rem;
+      }
+
+      .role-icon {
+        display: block;
+        width: 3.5rem;
+        height: 3.5rem;
+        object-fit: contain;
+      }
+
+      /* Professions and worldwide reach */
+      .professions,
+      .reach-grid {
+        display: grid;
+        grid-template-columns: .85fr 1.15fr;
+        gap: 6%;
+        align-items: center;
+        padding-block: 4.5rem;
+      }
+
+      .professions h2 {
+        max-width: 15em;
+      }
+
+      .professions ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .65rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .professions li {
+        padding: .45rem .9rem;
+        border: 1px solid var(--line);
+        border-radius: 2rem;
+        font-size: .98rem;
+      }
+
+      .reach {
+        background: var(--dark);
+        color: white;
+      }
+
+      .reach h2 {
+        color: var(--accent);
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2.25rem, 3.6vw, 3.7rem);
+      }
+
+      /* Media gallery */
+      .media {
+        padding-block: 4rem 5rem;
+      }
+
+      .media-videos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1.25rem, 3vw, 2.5rem);
+        margin-top: 1.6rem;
+      }
+
+      .media-videos iframe {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 200px;
+        aspect-ratio: 16 / 9;
+        border: 0;
+      }
+
+      .media-intro {
+        margin-top: .8rem;
+      }
+
+      .media-articles {
+        margin-top: clamp(2.5rem, 5vw, 4.5rem);
+        padding-top: clamp(1.5rem, 3vw, 2.5rem);
+        border-top: 1px solid var(--line);
+      }
+
+      .media-articles h3 {
+        margin: 0 0 1.2rem;
+      }
+
+      .media-article-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .85rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .media-article-list a {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: start;
+        align-items: baseline;
+        gap: .3rem .85rem;
+        height: 100%;
+        padding: 1rem 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: .45rem;
+        background: #edf2e8;
+        text-decoration: none;
+      }
+
+      .media-article-list a:hover {
+        border-color: #73977b;
+        background: #e5edde;
+      }
+
+      .media-article-source {
+        grid-column: 1 / -1;
+        color: #415d50;
+        font-size: .875rem;
+      }
+
+      .media-article-title {
+        font-weight: 650;
+        line-height: 1.35;
+      }
+
+      .media-article-list a:hover .media-article-title {
+        text-decoration: underline;
+        text-underline-offset: .18em;
+      }
+
+      @media (max-width: 960px) {
+        .media-article-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* Responsive layouts */
+      @media (max-width: 830px) {
+        .bar {
+          min-height: 65px;
+        }
+
+        nav {
+          gap: 1rem;
+          font-size: .9rem;
+        }
+
+        .hero-grid {
+          min-height: 28rem;
+        }
+
+        .hero-copy {
+          padding-block: 3rem;
+        }
+
+        .roles {
+          --half-gap: 1.25rem;
+        }
+
+      }
+
+      @media (max-width: 660px) {
+        .wrap {
+          width: 89%;
+        }
+
+        .bar {
+          flex-wrap: wrap;
+          gap: 0;
+          min-height: 60px;
+        }
+
+        #menu {
+          display: grid;
+          place-content: center;
+          gap: 6px;
+          width: 44px;
+          height: 44px;
+          border: 0;
+          background: transparent;
+          color: var(--ink);
+        }
+
+        #menu b {
+          width: 24px;
+          height: 2px;
+          background: currentColor;
+        }
+
+        nav {
+          width: 100%;
+          display: none;
+          flex-wrap: wrap;
+          padding: .65rem 0 1.25rem;
+          gap: 1.15rem;
+        }
+
+        #menu[aria-expanded=true] + nav {
+          display: flex;
+        }
+
+        .hero-grid {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .hero-copy {
+          padding: 2.65rem 0 0;
+        }
+
+        .actions {
+          margin-top: 1.55rem;
+          gap: .5rem 1rem;
+        }
+
+        .actions a {
+          font-size: .88rem;
+        }
+
+        .art {
+          width: min(100%, 380px);
+          align-self: center;
+          margin: -.4rem 0 .6rem;
+        }
+
+        .roles,
+        .professions,
+        .reach-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.7rem;
+          padding-block: 2.7rem;
+        }
+
+        .roles article + article {
+          border-top: 1px solid var(--line);
+          padding-top: 1.6rem;
+        }
+
+        .roles article + article::before {
+          display: none;
+        }
+
+        .roles h2 {
+          margin: .85rem 0 .55rem;
+        }
+
+        .media {
+          padding-block: 2.7rem;
+        }
+
+        .media-videos,
+        .media-article-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="fstt-brand.css">
+  </head>
+  <body id="home">
+    <header>
+      <div class="wrap bar">
+        <a href="#home" class="brand" aria-label="FSTT® Home">
+          <img
+            alt="FSTT® – Force Sensing Table Technology"
+            width="450"
+            height="197"
+            src="media/fstt-logo.png"
+          >
+        </a>
+        <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">
+          <b></b>
+          <b></b>
+        </button>
+        <nav id="nav" aria-label="Main navigation">
+          <a aria-current="page" href="#home">Home</a>
+          <a href="FSTT%20System.html">The System</a>
+          <a href="FSTT%20Packages.html">Packages</a>
+          <a href="FSTT%20Curriculum.html">Curriculum</a>
+          <span>Research</span>
+          <a href="FSTT%20History.html">History</a>
+          <a href="FSTT%20Contact%20Us.html">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1>Force Sensing Table Technology (FSTT®)</h1>
+            <p class="tagline">
+              Revolutionizing therapy skills training with innovative simulation technology
+            </p>
+            <div class="actions">
+              <a class="primary" href="#discover">Discover FSTT®</a>
+              <a class="secondary" href="#training-video">
+                <i aria-hidden="true"></i>
+                Watch the Training Video
+              </a>
+            </div>
+          </div>
+          <figure class="art" aria-hidden="true">
+            <img alt="" width="680" height="490" src="media/fstt-home-hero.png">
+          </figure>
+        </div>
+      </section>
+
+      <section class="intro wrap" id="discover" aria-label="Discover FSTT®">
+        <div class="prose">
+          <p>
+            Developed by researchers at the Canadian Memorial Chiropractic College (CMCC), Force Sensing
+            Table Technology (FSTT®) is a high-tech system that enhances manual therapy skill
+            development. FSTT® embeds a force sensing platform within a treatment table to record forces
+            during adjustments. Key characteristics of the adjustment’s force profile over time are
+            provided to users as immediate objective feedback on their performance.
+          </p>
+          <p>
+            Our Human Analogue Mannequin (HAM®) is used in conjunction with the FSTT® system. It
+            features a reinforced skeletal structure encased in foam, designed to accurately simulate
+            human tissue response to manual therapy procedures like spinal manipulation. Combining the
+            HAM® and FSTT® allows students to hone their skills in a low-risk context before practicing
+            on real people.
+          </p>
+          <p>
+            The skills of students can be directly quantified and compared to expert force profiles.
+            Students and trained educators can then use this objective feedback to modify performance
+            strategies that achieve the desired behavior rather than rely on observational and intrinsic
+            feedback alone.
+          </p>
+          <p>
+            The FSTT® system has been integral to CMCC’s core curriculum since 2010 and has helped our
+            students master the technical knowledge and precision of their manual adjustments.
+          </p>
+        </div>
+
+        <section id="training-video" aria-labelledby="training-title">
+          <h2 id="training-title">Watch the Training Video</h2>
+          <iframe
+            class="training-player"
+            title="FSTT® Training Video"
+            src="https://cmcc.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=2aacc8bf-44d7-4a12-b96d-b513010a2359&amp;autoplay=false"
+            loading="lazy"
+            allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </section>
+      </section>
+
+      <section class="audiences">
+        <div class="wrap roles">
+          <article>
+            <img class="role-icon" alt="" width="192" height="192" src="media/educators.png">
+            <h2>For educators</h2>
+            <p>
+              FSTT® gives educators a measurable basis for teaching and assessing adjustment skills.
+              Instructors can connect the recorded force, time, and force-time characteristics with
+              their observations to identify specific areas for improvement and tailor their coaching
+              for their students.
+            </p>
+          </article>
+
+          <article>
+            <img class="role-icon" alt="" width="192" height="192" src="media/students.png">
+            <h2>For students</h2>
+            <p>
+              FSTT® helps students from all experience levels develop the psychomotor skills and force
+              control needed for administering manual therapy. Alongside instructor observation and
+              guidance, students can compare their results with expert force profiles, and work towards
+              a repeatable and adaptable adjustment performance suitable for real world patients.
+            </p>
+          </article>
+
+          <article>
+            <img class="role-icon" alt="" width="192" height="192" src="media/researchers.png">
+            <h2>For researchers</h2>
+            <p>
+              FSTT® allows researchers to examine how manual therapy skills are developed and retained.
+              Objective force, time, and force-time measurements provide a basis for comparing
+              performance, evaluating teaching approaches, and studying how learners respond to practice
+              and feedback.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap professions">
+        <h2>Broad implications across manual therapy professions:</h2>
+        <ul>
+          <li>Physiotherapists</li>
+          <li>Chiropractors</li>
+          <li>Massage therapists</li>
+          <li>Osteopaths</li>
+          <li>Naturopaths</li>
+          <li>Athletic therapists</li>
+        </ul>
+      </section>
+
+      <section class="reach">
+        <div class="wrap reach-grid">
+          <h2>FSTT®’s Worldwide Reach</h2>
+          <p>
+            Leading chiropractic schools have adopted FSTT® as part of their curriculum. As of 2026,
+            FSTT® is used by <strong>20</strong> chiropractic and manual therapy institutions across North America, the
+            United Kingdom, France, Australia, and Sweden.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap media" id="media">
+        <h2>Media</h2>
+        <p class="media-intro">Hear from a few of these institutions about how FSTT® has enhanced their programs.</p>
+
+        <div class="media-videos">
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/8I7UK0jqJS4?si=If7hKGP3XJlhm7f_"
+            title="NWHSU Virtual Tour: Chiropractic Force Sensing Table"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/q3r4dyfbRQM?si=JEl_UpcvCC3cA4if"
+            title="Parker University FSTT (Force Sensing Table Technology)"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/i0his8wPzLA?si=T97gvpy_6i22ScSI"
+            title="Dr. Paul Osterbauer talks about the Force Sensing Adjusting Table"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/SUlQyZBLZ9s?si=odDX8Hl8T0TjyJZp"
+            title="Force-Sensing Table Technology at SCU"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/reJ03w95cqA?si=ZJyThT5_wJdgAEeq"
+            title="FSTT  - Force sense of technology"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <section class="media-articles" aria-labelledby="media-articles-title">
+          <h3 id="media-articles-title">Articles and Reports</h3>
+          <ul class="media-article-list" role="list">
+            <li>
+              <a href="https://www.scuhs.edu/front-page-news/lacc-fstt-blog/" target="_blank" rel="noopener">
+                <span class="media-article-source">Southern California University of Health Sciences</span>
+                <span class="media-article-title">How Los Angeles College of Chiropractic uses FSTT® in training and assessment</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cleveland.edu/cukc-investment-in-technology-continues/" target="_blank" rel="noopener">
+                <span class="media-article-source">Cleveland University–Kansas City</span>
+                <span class="media-article-title">CUKC continues investing in technology</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cleveland.edu/cukc-adds-second-force-sensing-table/" target="_blank" rel="noopener">
+                <span class="media-article-source">Cleveland University–Kansas City</span>
+                <span class="media-article-title">CUKC adds a second force-sensing table</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cleveland.edu/chiropractic-schools-are-integrating-new-technology/" target="_blank" rel="noopener">
+                <span class="media-article-source">Cleveland University–Kansas City</span>
+                <span class="media-article-title">How chiropractic schools are integrating new technology</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cleveland.edu/cleveland-university-kansas-city-investing-in-advanced-technology-chiropractic-education-research/" target="_blank" rel="noopener">
+                <span class="media-article-source">Cleveland University–Kansas City</span>
+                <span class="media-article-title">CUKC invests in advanced technology for chiropractic education and research</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.parker.edu/press-releases/parker-university-announces-completion-campaign-secure-force-sensing-table-technology-fstt-device-college-chiropractic/" target="_blank" rel="noopener">
+                <span class="media-article-source">Parker University</span>
+                <span class="media-article-title">Parker completes its campaign for a second FSTT® device</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.chiroeco.com/northeast-colleges-hands-on-learning-technology-sets-bar-for-chiropractic-education/" target="_blank" rel="noopener">
+                <span class="media-article-source">Chiropractic Economics</span>
+                <span class="media-article-title">Hands-on learning technology at Northeast College</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.northeastcollege.edu/news/northeast-college-opens-fast-lab" target="_blank" rel="noopener">
+                <span class="media-article-source">Northeast College of Health Sciences</span>
+                <span class="media-article-title">Northeast College opens its FAST Lab</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.logan.edu/logan-acquires-state-of-the-art-assessment-tool/" target="_blank" rel="noopener">
+                <span class="media-article-source">Logan University</span>
+                <span class="media-article-title">Logan adds a force-sensing table to its simulation lab</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://centreforfacdev.ca/exploring-institutional-membership-with-the-canadian-memorial-chiropractic-college/" target="_blank" rel="noopener">
+                <span class="media-article-source">Centre for Faculty Development</span>
+                <span class="media-article-title">Exploring Institutional Membership with the Canadian Memorial Chiropractic College</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://healthcareguys.com/2022/08/29/the-latest-technologies-transforming-chiropractic-care/" target="_blank" rel="noopener">
+                <span class="media-article-source">The Healthcare Guys</span>
+                <span class="media-article-title">The Latest Technologies Transforming Chiropractic Care</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const menu = document.querySelector('#menu');
+      menu.addEventListener('click', () => {
+        menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+      });
+
+      document.querySelector('#nav a').addEventListener('click', () => {
+        menu.setAttribute('aria-expanded', 'false');
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          menu.setAttribute('aria-expanded', 'false');
+          menu.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

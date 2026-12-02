@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSTT® History</title>
+  <link rel="stylesheet" href="fstt-brand.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #133b32;
+      --forest: #0b352d;
+      --paper: #fcfcf7;
+      --mint: #eef3e9;
+      --lime: #daee8d;
+      --line: #c8d6cc;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, ul { margin: 0 }
+    body { line-height: 1.6 }
+    a { color: inherit; text-underline-offset: .2em }
+    a:hover { text-decoration-thickness: 2px }
+    :focus-visible { outline: 3px solid #ce8628; outline-offset: 4px }
+    :target { scroll-margin-top: 1.5rem }
+    .wrap { width: min(90%, 82rem); margin-inline: auto }
+    .bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem }
+    nav { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); align-items: center; font-size: .94rem; font-weight: 550 }
+    nav a { text-decoration: none }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: #497b4a; text-decoration-thickness: 2px; text-underline-offset: .5rem }
+    #menu { display: none }
+
+    .history-hero {
+      color: var(--paper);
+      background: radial-gradient(ellipse at 12% 100%, #1b5140, var(--forest) 65%);
+      padding-block: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .history-hero .wrap,
+    .history-layout {
+      max-width: 74rem;
+    }
+
+    .history-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(2rem, 4vw, 4.5rem);
+      padding-block: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .history-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .history-copy {
+      font-size: 1.075rem;
+      line-height: 1.7;
+    }
+
+    .history-copy p + p {
+      margin-top: 1.4rem;
+    }
+
+    .team {
+      padding-block: clamp(2.75rem, 5vw, 5rem);
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .team .wrap {
+      max-width: 66rem;
+    }
+
+    .team h2 {
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+      font-size: clamp(1.75rem, 3.1vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+
+    .team ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(2rem, 4vw, 4rem);
+      padding: 0;
+      list-style: none;
+    }
+
+    .team li {
+      text-align: center;
+    }
+
+    .portrait-frame {
+      width: min(100%, 15rem);
+      margin: 0 auto 1.1rem;
+      overflow: hidden;
+      background: #e4efdf;
+      border-radius: 1.25rem;
+    }
+
+    .team-portrait {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      height: auto;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .team h3 {
+      font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .team li p {
+      max-width: 30ch;
+      margin: .5rem auto 0;
+      font-size: 1.075rem;
+      text-wrap: balance;
+    }
+
+    @media (max-width: 680px) {
+      .portrait-frame {
+        width: min(100%, 12rem);
+        margin-bottom: .8rem;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .history-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .history-photo {
+        width: min(100%, 28rem);
+        justify-self: center;
+      }
+    }
+
+    @media (max-width: 900px) {
+      nav { gap: 1rem }
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: 89% }
+      .bar { min-height: 60px; flex-wrap: wrap; gap: 0 }
+      #menu { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; border: 0; background: transparent }
+      #menu b { width: 24px; height: 2px; background: var(--ink) }
+      nav { display: none; width: 100%; padding: .65rem 0 1.25rem; flex-wrap: wrap; gap: 1.15rem }
+      #menu[aria-expanded="true"] + nav { display: flex }
+      .team ul { grid-template-columns: 1fr }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="FSTT® Home">
+        <img src="media/fstt-logo.png" width="450" height="197" alt="FSTT® – Force Sensing Table Technology">
+      </a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><b></b><b></b></button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="FSTT%20System.html">The System</a>
+        <a href="FSTT%20Packages.html">Packages</a>
+        <a href="FSTT%20Curriculum.html">Curriculum</a>
+        <span>Research</span>
+        <a href="#history" aria-current="page">History</a>
+        <a href="FSTT%20Contact%20Us.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main id="history">
+    <section class="history-hero" aria-labelledby="history-title">
+      <div class="wrap">
+        <h1 id="history-title">FSTT® <em>History</em></h1>
+      </div>
+    </section>
+    <div class="wrap history-layout">
+      <div class="history-copy">
+        <p>
+          Manual therapy requires coordinated control of force, timing, positioning, and movement.
+          Traditionally, students developed these skills by practicing with objects such as tires
+          and cushions and were guided mainly by instructor observation and demonstration, as well
+          as their own sense of performance.
+        </p>
+        <p>
+          Researchers at the Canadian Memorial Chiropractic College (CMCC) developed Force Sensing
+          Table Technology (FSTT®) to provide objective measurement into this learning process. Its
+          origins trace back to a prototype developed in <strong>1997</strong> by Jay Triano, CMCC’s
+          former Dean of Graduate Education and Research Programs, for his PhD thesis. The
+          technology was later adapted for educational use and integrated into CMCC’s curriculum.
+        </p>
+        <p>
+          In <strong>2009</strong>, funding through Industry Canada’s Knowledge Infrastructure
+          Program (KIP) helped CMCC establish its simulation laboratory. Four force-sensing tables
+          were implemented in <strong>2010</strong>.
+        </p>
+        <p>
+          In <strong>2011</strong>, a grant from the Higher Education Quality Council of Ontario
+          (HEQCO) supported research evaluating FSTT’s role in enhancing manual skill development.
+          That same year, a team led by Dr. David Starmer began to develop a foam Thoracic Adult
+          Analog manikin designed to simulate human tissue response during manipulation. The design
+          evolved into the Human Analogue Mannequin (HAM®), incorporating a head, neck, shoulder,
+          spine, and a pelvic girdle embedded within the foam, creating a more representative model
+          for practicing manual therapy skills.
+        </p>
+      </div>
+      <img class="history-photo" src="media/history-lab-demonstration.webp"
+           width="1000" height="1499"
+           alt="A participant practises on a training mannequin while watching the force readings on a lab monitor.">
+    </div>
+    <section class="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <h2 id="team-title">The Team</h2>
+        <ul>
+          <li>
+            <div class="portrait-frame">
+              <img class="team-portrait" src="media/samuel-howarth.webp"
+                   width="600" height="621" loading="lazy" decoding="async" alt="">
+            </div>
+            <div>
+              <h3>Samuel Howarth</h3>
+              <p>Administration Coordinator</p>
+            </div>
+          </li>
+          <li>
+            <div class="portrait-frame">
+              <img class="team-portrait" src="media/grand-choi.webp"
+                   width="540" height="559" loading="lazy" decoding="async" alt="">
+            </div>
+            <div>
+              <h3>Grand Choi</h3>
+              <p>Curriculum and Training</p>
+            </div>
+          </li>
+          <li>
+            <div class="portrait-frame">
+              <img class="team-portrait" src="media/josh-briar.webp"
+                   width="420" height="559" loading="lazy" decoding="async" alt="">
+            </div>
+            <div>
+              <h3>Josh Briar</h3>
+              <p>Customer Support, Research &amp; Development</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <script>
+    const menu = document.getElementById("menu");
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    document.getElementById("nav").addEventListener("click", event => {
+      if (event.target.closest("a")) menu.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        menu.setAttribute("aria-expanded", "false");
+        menu.focus();
+      }
+    });
+  
+  </script>
+</body>
+</html>

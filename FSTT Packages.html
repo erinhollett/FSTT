@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSTT® Packages</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #133b32;
+      --forest: #0b352d;
+      --paper: #fcfcf7;
+      --mint: #eef3e9;
+      --lime: #daee8d;
+      --line: #c8d6cc;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, ul { margin: 0 }
+    body { line-height: 1.6 }
+    a { color: inherit; text-underline-offset: .2em }
+    a:hover { text-decoration-thickness: 2px }
+    :focus-visible { outline: 3px solid #ce8628; outline-offset: 4px }
+    :target { scroll-margin-top: 1.5rem }
+    .wrap { width: min(90%, 82rem); margin-inline: auto }
+    .bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem }
+    nav { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); align-items: center; font-size: .94rem; font-weight: 550 }
+    nav a { text-decoration: none }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: #497b4a; text-decoration-thickness: 2px; text-underline-offset: .5rem }
+    #menu { display: none }
+    .overview { background: radial-gradient(ellipse at 12% 100%, #1b5140, var(--forest) 65%); color: var(--paper) }
+    .overview-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; padding-block: clamp(3rem, 5.5vw, 5.5rem) }
+    .title-block:before { display: block; content: ""; width: 3rem; height: 2px; margin-bottom: 1.8rem; background: var(--lime) }
+    h2 { font-weight: 550; font-size: clamp(1.9rem, 3.1vw, 3.2rem); letter-spacing: -.05em; line-height: 1.12 }
+    h3 { font-weight: 600; font-size: clamp(1.15rem, 1.65vw, 1.6rem); letter-spacing: -.032em; line-height: 1.25 }
+    .comparison { padding: clamp(1.1rem, 2.6vw, 2.3rem); border: 1px solid #60836c; border-radius: 7px; background: #123e33 }
+    .comparison h2 { margin-bottom: 1.3rem; font-size: clamp(1.5rem, 2vw, 2rem) }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; line-height: 1.32; font-size: 1rem }
+    th, td { padding: .62rem .3rem; text-align: center; vertical-align: middle }
+    th:first-child { width: 51%; text-align: left; padding-left: 0 }
+    thead th { color: #e7f4b8; font-weight: 600; font-size: .93rem; padding-top: 0 }
+    tbody tr { border-top: 1px solid #426655 }
+    tbody th { font-weight: 400 }
+    td { font-size: 1.12rem; font-weight: 600; color: var(--lime) }
+    .absent { color: #b4c7bb; font-weight: 400 }
+    .warranty, .separate { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5.5rem); padding-block: clamp(3rem, 5.5vw, 5rem) }
+    .package {
+      padding-block: clamp(2.25rem, 5vw, 5rem);
+    }
+    .package-title {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.65fr);
+      column-gap: clamp(1.5rem, 4vw, 5rem);
+      align-items: center;
+    }
+    .package-photo {
+      position: relative;
+      margin: 0;
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+    .package-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .package-photo figcaption {
+      position: absolute;
+      right: .5rem;
+      bottom: .5rem;
+      max-width: calc(100% - 1rem);
+      padding: .25rem .5rem;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: .875rem;
+      line-height: 1.35;
+      text-align: right;
+    }
+    .package-title h2 { align-self: end; font-size: clamp(2.25rem, 4vw, 4rem) }
+    .package-title p { align-self: start }
+    .package .specs {
+      display: grid;
+      grid-template-columns: 1fr .85fr 1.15fr;
+      gap: clamp(1.5rem, 3.5vw, 4rem);
+      margin-top: clamp(1.8rem, 4vw, 4rem);
+      border-top: 1px solid var(--line);
+      padding-top: 1.5rem;
+    }
+    .dual .package .specs { grid-template-columns: minmax(0, 65ch) }
+    .compare-band { background: var(--forest); color: var(--paper); padding-block: clamp(2rem, 4vw, 4rem) }
+    .compare-band .comparison { border: none; background: transparent; padding: 0 }
+    .package .specs section { padding: 0; border: none }
+    .package-title h2 { max-width: 11em }
+    .package-title p, .product p { margin-top: 1rem }
+    .package-title p { max-width: 42ch; font-size: 1.12rem }
+    .specs section { padding-block: 1.45rem; border-top: 1px solid var(--line) }
+    .specs section:first-child { padding-top: 0; border: 0 }
+    .specs section:last-child { padding-bottom: 0 }
+    .specs h3 { margin-bottom: .65rem }
+    .specs ul { padding-left: 1.25rem }
+    .specs li { padding-left: .2rem; margin-block: .2rem }
+    li::marker { color: #597c52 }
+    .specs ul + p, .specs p + ul { margin-top: .75rem }
+    .separate-link { display: inline-block; margin-top: .6rem }
+    .dual { background: var(--mint); border-block: 1px solid #dce5d9 }
+    .dual .package-photo figcaption { background: var(--mint) }
+    .warranty { align-items: start; padding-block: clamp(2.5rem, 4vw, 4rem); border-bottom: 1px solid var(--line) }
+    .warranty p { max-width: 65ch }
+    .separate { align-items: start }
+    .products { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+    .product { padding: 1.4rem; border: 1px solid var(--line); border-top: 3px solid #73977b; border-radius: 4px }
+    @media (max-width: 900px) {
+      .overview-grid, .warranty, .separate { grid-template-columns: .72fr 1.28fr; gap: 2rem }
+      .products { grid-template-columns: 1fr }
+      nav { gap: 1rem }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: 89% }
+      .bar { min-height: 60px; flex-wrap: wrap; gap: 0 }
+      #menu { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; border: 0; background: transparent }
+      #menu b { width: 24px; height: 2px; background: var(--ink) }
+      nav { display: none; width: 100%; padding: .65rem 0 1.25rem; flex-wrap: wrap; gap: 1.15rem }
+      #menu[aria-expanded="true"] + nav { display: flex }
+      .overview-grid, .warranty, .separate { grid-template-columns: 1fr; gap: 1.65rem; padding-block: 2.6rem }
+      .title-block:before { margin-bottom: 1rem }
+      .comparison { padding: 1rem .85rem }
+      .comparison h2 { margin-bottom: 1rem }
+      table { font-size: .94rem }
+      thead th { font-size: .89rem }
+      th:first-child { width: 48% }
+      .package-title p { max-width: none }
+      .package-title h2 { max-width: none }
+      }
+    .overview .overview-grid { display: block; padding-block: clamp(1.5rem, 3vw, 2.5rem) }
+    .overview .title-block:before { display: none }
+    @media (max-width: 680px) {
+      .package-title { grid-template-columns: minmax(0, 1fr); gap: 0 }
+      .package-title h2 { font-size: clamp(2.1rem, 7.5vw, 3rem) }
+      .package-photo { grid-column: 1; grid-row: 2; margin-block: 1.2rem .4rem }
+      .package .specs { grid-template-columns: 1fr; gap: 1.5rem }
+    }
+    .wrap.separate { display: block }
+    .separate h2 { margin-bottom: clamp(2rem, 4vw, 4rem) }
+    .separate .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem) }
+    .separate .product { padding: 0; border: 0; border-radius: 0; min-width: 0; display: flex; flex-direction: column }
+    .mannequin-gallery { margin-top: auto; padding-top: 1.25rem }
+    .mannequin-gallery > img { width: 100%; height: clamp(22rem, 38vw, 35rem); display: block; object-fit: contain; mix-blend-mode: multiply }
+    .mannequin-gallery > img[hidden] { display: none }
+    .view-picker { display: flex; justify-content: center; gap: .8rem; margin-top: .8rem }
+    .view-picker button { background: transparent; color: var(--ink); border: 0; border-bottom: 3px solid transparent; padding: .15rem .35rem .4rem; cursor: pointer }
+    .view-picker button[aria-pressed="true"] { border-bottom-color: currentColor }
+    .view-picker img { width: 3rem; height: 4rem; object-fit: contain; mix-blend-mode: multiply; display: block }
+    @media (max-width: 680px) {
+      .separate .products { grid-template-columns: 1fr; gap: 3rem }
+      .mannequin-gallery > img { height: clamp(21rem, 110vw, 30rem) }
+    }
+    @media print {
+      .bar { display: none }
+      .overview, .comparison, .dual { background: white; color: black }
+      thead th, td, .absent { color: black }
+      .wrap { width: 100% }
+      .overview-grid, .warranty, .separate { padding-block: 1rem }
+      .comparison, .product, .specs section { break-inside: avoid }
+    }
+  </style>
+  <link rel="stylesheet" href="fstt-brand.css">
+</head>
+<body id="packages">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="FSTT® Home">
+        <img src="media/fstt-logo.png" width="450" height="197" alt="FSTT® – Force Sensing Table Technology">
+      </a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><b></b><b></b></button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="FSTT%20System.html">The System</a><a href="#packages" aria-current="page">Packages</a><a href="FSTT%20Curriculum.html">Curriculum</a><span>Research</span><a href="FSTT%20History.html">History</a><a href="FSTT%20Contact%20Us.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="overview">
+      <div class="wrap overview-grid">
+        <div class="title-block"><h1>FSTT® <em>Packages</em></h1></div>
+
+      </div>
+    </div>
+    <section class="wrap package" id="traditional" aria-labelledby="traditional-title">
+      <div class="package-title">
+        <!-- CMCC Store product URL for the Traditional package goes here. -->
+        <h2 id="traditional-title">Traditional FSTT® Package</h2>
+        <p>Includes one treatment table with an embedded force plate, data collection software, and one Human Analogue Mannequin (HAM®).</p>
+        <figure class="package-photo">
+          <img src="media/traditional-fstt-system.png" width="1117" height="981" alt="Traditional FSTT setup with a treatment table, training mannequin and workstation." decoding="async">
+          <figcaption><em>The computer and Windows operating system are not included.</em></figcaption>
+        </figure>
+      </div>
+      <div class="specs">
+        <section>
+          <h3>Treatment table</h3>
+          <ul>
+            <li>Anchoring straps to secure the HAM®</li>
+            <li>Multi-directional headpiece with tilt, elevation, and spread adjustments</li>
+            <li>Cervical and pelvic drop capabilities</li>
+            <li>Armrests and an ankle-rest extension</li>
+          </ul>
+          <p>Customization: Specify your preferred table height and choose from available cushion colours when ordering.</p>
+        </section>
+        <section>
+          <h3>Data collection software</h3>
+          <p>Software is supplied on a USB key for installation on a compatible Windows desktop computer.</p>
+        </section>
+        <section>
+          <h3>Human Analogue Mannequin (HAM®) v3</h3>
+          <p>A manipulation training mannequin designed to simulate human anatomy and tissue response, featuring:</p>
+          <ul>
+            <li>A detachable head and flexible neck for practicing cervical procedures</li>
+            <li>Compliant superficial tissue that simulates the feel and resistance of human soft tissue</li>
+            <li>Compliant thoracic compression simulation that allows the chest region to compress during practice</li>
+            <li>Anatomically correct body landmarks to guide positioning and placement</li>
+          </ul>
+          <a class="separate-link" href="#standalone-ham"><em>[Also sold separately]</em></a>
+        </section>
+      </div>
+    </section>
+    <div class="dual">
+      <section class="wrap package" id="dual" aria-labelledby="dual-title">
+        <div class="package-title">
+          <!-- CMCC Store product URL for the Dual Input package goes here. -->
+          <h2 id="dual-title">Dual Input FSTT® Package</h2>
+          <p>Expands measurement capabilities for selected spinal and extremity procedures. Includes <strong>everything</strong> in the Traditional package, plus a handheld tri-axal load cell.</p>
+          <figure class="package-photo">
+            <img src="media/dual-input-fstt-system.png" width="1263" height="1122" alt="Dual Input FSTT setup with a treatment table, training mannequin and measurement equipment." loading="lazy" decoding="async">
+            <figcaption><em>The computer and Windows operating system are not included.</em></figcaption>
+          </figure>
+        </div>
+        <div class="specs"><section>
+          <h3>Handheld tri-axial load cell</h3>
+          <p>Measures applied forces in three dimensions right at the provider’s hand contact on either the person or HAM® during a procedure with a small handheld sensor.</p>
+        </section></div>
+      </section>
+    </div>
+    <div class="compare-band"><div class="wrap">
+        <section class="comparison" aria-labelledby="compare">
+          <h2 id="compare">Compare Packages</h2>
+          <table aria-labelledby="compare">
+            <thead><tr><th scope="col">Component</th><th scope="col"><a href="#traditional">Traditional FSTT</a></th><th scope="col"><a href="#dual">Dual Input FSTT</a></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Treatment table</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Embedded force plate and amplifier</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">FSTT data collection software</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">One Human Analogue Mannequin (HAM®)</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Handheld tri-axial load cell</th><td class="absent">—</td><td>✓</td></tr>
+              <tr><th scope="row">16-channel data acquisition unit</th><td class="absent">—</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </section>
+    </div></div>
+    <section class="wrap warranty">
+      <h2>Warranty Coverage</h2>
+      <p>Most FSTT® components are covered by their third-party suppliers’ standard warranties. CMCC provides a warranty for the Human Analogue Mannequin (HAM®).</p>
+    </section>
+    <section class="wrap separate">
+      <h2>Products Sold Separately:</h2>
+      <div class="products">
+        <article class="product" id="standalone-ham">
+          <!-- CMCC Store product URL for the standalone HAM goes here. -->
+          <h3>Human Analogue Mannequin (HAM®) v3</h3>
+          <p>Available as a standalone manipulation training mannequin.</p>
+          <div class="mannequin-gallery">
+            <img width="3644" height="5464" loading="lazy" decoding="async" alt="Front view of the Human Analogue Mannequin." src="media/ham-front.jpg">
+            <img width="572" height="741" loading="lazy" decoding="async" alt="Two HAM torsos showing the head attached and removed." src="media/ham-detachable-head.jpg">
+          </div>
+        </article>
+        <article class="product">
+          <!-- CMCC Store product URL for the toddler mannequin goes here. -->
+          <h3>Pediatric Toddler Mannequin</h3>
+          <p>A toddler-sized adjusting mannequin with an embedded skeleton and poseable limbs.</p>
+          <div class="mannequin-gallery">
+            <img width="3000" height="4200" loading="lazy" decoding="async" alt="Front view of the Pediatric Toddler Mannequin." src="media/toddler-mannequin-front.jpg">
+            <img width="3000" height="4200" loading="lazy" decoding="async" alt="Side view of the Pediatric Toddler Mannequin." src="media/toddler-mannequin-side.jpg">
+            <img width="3000" height="4200" loading="lazy" decoding="async" alt="Rear view of the Pediatric Toddler Mannequin." src="media/toddler-mannequin-rear.jpg">
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll(".mannequin-gallery").forEach(gallery => {
+      const views = Array.from(gallery.querySelectorAll("img"));
+      const picker = document.createElement("div");
+      picker.className = "view-picker";
+      picker.setAttribute("role", "group");
+      picker.setAttribute("aria-label", "Choose a product photo");
+      views.forEach((view, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", view.alt);
+        button.setAttribute("aria-pressed", String(index === 0));
+        const thumbnail = view.cloneNode(false);
+        thumbnail.alt = "";
+        button.append(thumbnail);
+        button.addEventListener("click", () => {
+          views.forEach((image, i) => { image.hidden = i !== index });
+          Array.from(picker.children).forEach((item, i) => {
+            item.setAttribute("aria-pressed", String(i === index));
+          });
+        });
+        picker.append(button);
+        view.hidden = index !== 0;
+      });
+      gallery.append(picker);
+    });
+    const menu = document.getElementById("menu");
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    document.getElementById("nav").addEventListener("click", event => {
+      if (event.target.closest("a")) menu.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        menu.setAttribute("aria-expanded", "false");
+        menu.focus();
+      }
+    });
+  </script>
+</body>
+</html>

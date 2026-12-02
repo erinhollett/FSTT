@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The FSTT® System</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #133b32;
+      --forest: #0b352d;
+      --paper: #fcfcf7;
+      --mint: #eef3e9;
+      --lime: #daee8d;
+      --line: #c8d6cc;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, ul { margin: 0 }
+    body { line-height: 1.6 }
+    a { color: inherit; text-underline-offset: .2em }
+    a:hover { text-decoration-thickness: 2px }
+    :focus-visible { outline: 3px solid #ce8628; outline-offset: 4px }
+    :target { scroll-margin-top: 1.5rem }
+    .wrap { width: min(90%, 82rem); margin-inline: auto }
+    .bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem }
+    nav { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); align-items: center; font-size: .94rem; font-weight: 550 }
+    nav a { text-decoration: none }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: #497b4a; text-decoration-thickness: 2px; text-underline-offset: .5rem }
+    #menu { display: none }
+    .system-hero {
+      position: relative;
+      isolation: isolate;
+      color: var(--paper);
+      background: var(--forest);
+    }
+    .metrics-intro, .benefits-layout { display: grid; align-items: center; gap: clamp(2rem, 5vw, 5rem) }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 47%;
+      align-items: center;
+      min-height: clamp(21rem, 32vw, 32rem);
+      padding-block: clamp(2.6rem, 5vw, 5.2rem);
+    }
+    h2, h3 { line-height: 1.1; text-wrap: balance }
+    .hero-copy p { margin-top: 1.3rem; max-width: 60ch; font-size: clamp(1rem, 1.3vw, 1.18rem) }
+    .hero-copy a { color: var(--lime) }
+    .system-photo {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 56%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      mask-image: linear-gradient(to right, transparent, #0006 14%, #000e 32%, #000 45%);
+    }
+    @media (max-width: 760px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-block: 2.5rem 0;
+      }
+      .system-photo {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: auto;
+        mask-image: linear-gradient(to bottom, transparent, #000b 13%, #000 28%);
+      }
+    }
+    h2 { font-size: clamp(1.75rem, 3.1vw, 3.15rem); letter-spacing: -.045em }
+    .benefits { background: var(--mint); border-bottom: 1px solid var(--line) }
+    .benefits-layout { grid-template-columns: .85fr 1.65fr; padding-block: clamp(2rem, 4vw, 4rem); align-items: start }
+    .benefits ul { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 2rem; padding-left: 1.2em }
+    .benefits li::marker, .categories li::marker { color: #48714a; font-weight: 700 }
+    .metrics { padding-block: clamp(3rem, 6vw, 6rem) }
+    .metrics-intro { grid-template-columns: 1.1fr 1fr; align-items: start; row-gap: 1.1rem }
+    .metrics-intro p { max-width: 67ch; margin-top: 1.1rem }
+    .profile { margin: 0 }
+    .profile img { display: block; width: 100%; height: auto }
+    .section-lead { margin: 2.8rem 0 1.1rem; font-weight: 600; font-size: 1.13rem }
+    .categories { margin: 0; padding-inline-start: 1.6rem }
+    .categories li { padding-inline-start: .3rem; margin-block: .35rem }
+    .definitions { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line) }
+    .definitions section { padding: 1.5rem clamp(1.1rem, 2.2vw, 2rem) 1.7rem; background: var(--mint) }
+    .definitions section + section { border-left: 1px solid var(--line) }
+    h3 { font-size: 1.4rem; margin-bottom: 1.1rem }
+    .definitions p + p { margin-top: .8rem }
+    .interpretation { max-width: 85ch; margin-top: 1.4rem }
+    @media (max-width: 900px) { nav { gap: 1rem } .benefits ul { grid-template-columns: 1fr } }
+    @media (max-width: 680px) {
+      .wrap { width: 89% }
+      .bar { min-height: 60px; flex-wrap: wrap; gap: 0 }
+      #menu { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; border: 0; background: transparent }
+      #menu b { width: 24px; height: 2px; background: var(--ink) }
+      nav { display: none; width: 100%; padding: .65rem 0 1.25rem; flex-wrap: wrap; gap: 1.15rem }
+      #menu[aria-expanded="true"] + nav { display: flex }
+      .metrics-intro, .benefits-layout, .definitions { grid-template-columns: 1fr }
+      .definitions section + section { border-left: 0; border-top: 1px solid var(--line) }
+    }
+</style>
+  <link rel="stylesheet" href="fstt-brand.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="FSTT® Home">
+        <img src="media/fstt-logo.png" width="450" height="197" alt="FSTT® – Force Sensing Table Technology">
+      </a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><b></b><b></b></button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="#system" aria-current="page">The System</a><a href="FSTT%20Packages.html">Packages</a><a href="FSTT%20Curriculum.html">Curriculum</a><span>Research</span><a href="FSTT%20History.html">History</a><a href="FSTT%20Contact%20Us.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main id="system">
+  <section class="system-hero">
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <h1>The FSTT® <em>System</em></h1>
+        <p>FSTT® combines a force-sensing treatment table, data collection software, and a Human Analogue Mannequin (HAM®) into one integrated system. These components work together to measure dynamic forces during manual therapy procedures and display results as visual feedback for training and assessment.</p>
+        <p>The system is available in two packages: <a href="FSTT%20Packages.html#traditional">Traditional</a> and <a href="FSTT%20Packages.html#dual">Dual Input</a>.</p>
+      </div>
+    </div>
+    <img class="system-photo" src="media/system-training-session.jpg" width="1173" height="785"
+         alt="A participant applies pressure to a training mannequin beside a monitor displaying force measurements.">
+  </section>
+  <section class="benefits">
+    <div class="wrap benefits-layout">
+      <h2>Advantages of FSTT®:</h2>
+      <ul>
+        <li>Evaluates procedures of all spinal regions and many extremity procedures</li>
+        <li>Student progress is documented for review</li>
+        <li>Supports instructor observation and coaching</li>
+        <li>Allows performance standards to be set by faculty</li>
+      </ul>
+    </div>
+  </section>
+  <section class="wrap metrics" aria-labelledby="metrics-title">
+    <div class="metrics-intro">
+      <div>
+        <h2 id="metrics-title">Understanding the output metrics</h2>
+        <p>FSTT® software records force measurements during each procedure and displays the force profile immediately after. This graph shows how force changes over time throughout the procedure. Force profiles for many different manual therapy procedures can be recorded; however, the most common use-case is high-velocity, low-amplitude (HVLA) manipulation.</p>
+        <p class="section-lead">For HVLA manipulation, measurements fall into three categories:</p>
+        <ol class="categories">
+          <li><strong>Force metrics:</strong> Describe the magnitude of the forces</li>
+          <li><strong>Time metrics:</strong> Measure the duration of different portions of the thrust</li>
+          <li><strong>Force-time metrics:</strong> Show how fast force is applied or released during a thrust</li>
+        </ol>
+      </div>
+      <figure class="profile"><img src="media/force-time-profile.png" width="900" height="540" alt="Illustrative force–time profile. Force builds to a preload, rises rapidly to a peak, then falls during release."></figure>
+    </div>
+    <p class="section-lead">The four main components of a typical HVLA force profile fit within these categories:</p>
+    <div class="definitions">
+      <section>
+        <h3>Force Metrics</h3>
+        <p><strong>Preload:</strong> The force applied before the thrust begins.</p>
+        <p><strong>Takeoff:</strong> The Force at the start of rapid rise in force.</p>
+        <p><strong>Total peak:</strong> Maximum force during thrust.</p>
+      </section>
+      <section>
+        <h3>Time Metrics</h3>
+        <p><strong>Impulse phase:</strong> Time between end of preload and end of thrust.</p>
+        <p><strong>Takeoff-to-peak:</strong> Time from the start of rapid rise in force to peak force.</p>
+        <p><strong>Release:</strong> Time from peak force to end of thrust.</p>
+      </section>
+      <section>
+        <h3>Force-Time Metrics</h3>
+        <p><strong>Load rate:</strong> How quickly force increases during the thrust.</p>
+        <p><strong>Unload rate:</strong> How quickly force decreases after peak.</p>
+      </section>
+    </div>
+    <p class="interpretation">Characteristics of the force profile vary with the technique and how it is performed, so results should be interpreted in the context of the specific procedure and its performance targets.</p>
+  </section>
+</main>
+
+  <script>
+    const menu = document.getElementById("menu");
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    document.getElementById("nav").addEventListener("click", event => {
+      if (event.target.closest("a")) menu.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        menu.setAttribute("aria-expanded", "false");
+        menu.focus();
+      }
+    });
+  
+  </script>
+</body>
+</html>
