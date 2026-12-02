@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSTT® Research</title>
+  <link rel="stylesheet" href="fstt-brand.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #133b32;
+      --forest: #0b352d;
+      --paper: #fcfcf7;
+      --mint: #eef3e9;
+      --muted: #435d53;
+      --line: #c8d6cc;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, ul { margin: 0 }
+    body { line-height: 1.6 }
+    a { color: inherit; text-underline-offset: .2em }
+    a:hover { text-decoration-thickness: 2px }
+    :focus-visible { outline: 3px solid #ce8628; outline-offset: 4px }
+    :target { scroll-margin-top: 1.5rem }
+    .wrap { width: min(90%, 82rem); margin-inline: auto }
+    .bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem }
+    nav { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); align-items: center; font-size: .94rem; font-weight: 550 }
+    nav a { text-decoration: none }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: #497b4a; text-decoration-thickness: 2px; text-underline-offset: .5rem }
+    #menu { display: none }
+
+    .research-hero {
+      color: var(--paper);
+      background: radial-gradient(ellipse at 12% 100%, #1b5140, var(--forest) 65%);
+      padding-block: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .research-hero .wrap,
+    .research-intro,
+    .publications-inner { max-width: 74rem }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 650;
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .research-intro {
+      padding-block: clamp(2.5rem, 5vw, 4.5rem);
+      font-size: 1.075rem;
+    }
+
+    .research-lead { max-width: 62ch; font-size: clamp(1.13rem, 1.7vw, 1.45rem); line-height: 1.55 }
+
+    .consortium {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(1rem, 4vw, 4rem);
+      margin-top: clamp(1.75rem, 3.7vw, 3.2rem);
+      padding-top: clamp(1.75rem, 3.7vw, 3.2rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .consortium p + p { margin-top: 1rem }
+
+    .publications { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: var(--mint) }
+    .publications-intro { max-width: 66ch; margin-top: .85rem; font-size: 1.075rem }
+
+    .publication-groups { margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--line) }
+    .publication-group { border-bottom: 1px solid var(--line) }
+
+    .publication-group summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: clamp(.65rem, 2vw, 1.25rem);
+      min-height: 3.75rem;
+      padding: .85rem clamp(.35rem, 1.5vw, 1.15rem);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .publication-group summary::-webkit-details-marker { display: none }
+    .publication-group summary:hover,
+    .publication-group[open] summary { background: #e4ede1 }
+
+    .publication-group summary::after {
+      width: .5rem;
+      height: .5rem;
+      margin: -.2rem .2rem 0;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    .publication-group[open] summary::after { margin-top: .25rem; transform: rotate(225deg) }
+
+    .publication-topic {
+      font-size: clamp(1.25rem, 2.25vw, 1.7rem);
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -.03em;
+    }
+
+    .publication-count { color: var(--muted); font-size: .88rem }
+
+    .publication-group-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: clamp(1rem, 4vw, 4rem);
+      padding: 1.25rem clamp(.35rem, 1.5vw, 1.15rem) 1.5rem;
+    }
+
+    .publication-group-content > p { max-width: 35ch; color: var(--muted) }
+    .publication-list { padding: 0; list-style: none; border-top: 1px solid var(--line) }
+
+    .publication {
+      display: grid;
+      grid-template-columns: 4ch minmax(0, 1fr);
+      gap: .9rem;
+      padding-block: .95rem;
+      border-bottom: 1px solid var(--line);
+      line-height: 1.45;
+    }
+
+    .publication-year { color: var(--muted); font-size: .93rem; font-weight: 650; font-variant-numeric: tabular-nums }
+    .publication-title { font-size: 1.045rem; font-weight: 650; overflow-wrap: anywhere }
+    .publication-title a { text-decoration-color: #668873 }
+    .publication-citation { margin-top: .3rem; color: var(--muted); font-size: .91rem; overflow-wrap: anywhere }
+    .publication-source { margin-top: 2.25rem; font-weight: 650 }
+
+    @media (max-width: 900px) {
+      nav { gap: 1rem }
+    }
+
+    @media (max-width: 740px) {
+      .consortium,
+      .publication-group-content { grid-template-columns: 1fr }
+      .publication-group-content > p { max-width: 60ch }
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: 89% }
+      .bar { min-height: 60px; flex-wrap: wrap; gap: 0 }
+      #menu { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; border: 0; background: transparent }
+      #menu b { width: 24px; height: 2px; background: var(--ink) }
+      nav { display: none; width: 100%; padding: .65rem 0 1.25rem; flex-wrap: wrap; gap: 1.15rem }
+      #menu[aria-expanded="true"] + nav { display: flex }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="FSTT® Home">
+        <img src="media/fstt-logo.png" width="450" height="197" alt="FSTT® – Force Sensing Table Technology">
+      </a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><b></b><b></b></button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="FSTT%20System.html">The System</a>
+        <a href="FSTT%20Packages.html">Packages</a>
+        <a href="FSTT%20Curriculum.html">Curriculum</a>
+        <a href="FSTT%20Research.html" aria-current="page">Research</a>
+        <a href="FSTT%20History.html">History</a>
+        <a href="FSTT%20Contact%20Us.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main id="research">
+    <section class="research-hero" aria-labelledby="research-title">
+      <div class="wrap">
+        <h1 id="research-title">FSTT® <em>Research</em></h1>
+      </div>
+    </section>
+
+    <div class="wrap research-intro">
+      <p class="research-lead">The Canadian Memorial Chiropractic College (CMCC) is committed to a culture of research and innovation aimed at advancing the chiropractic profession.</p>
+      <section class="consortium" aria-labelledby="consortium-title">
+        <h2 id="consortium-title">FSTT® Consortium</h2>
+        <div>
+          <p>The FSTT® consortium brings together institutions internationally to study the force-time characteristics of spinal manipulation and how practitioners learn to control and adapt their performance.</p>
+          <p>By developing consistent research methods and pooling resources, the consortium aims to make findings more comparable across studies and explore their applicability across different settings. This collaboration also helps institutions with smaller research capacities participate in joint projects and benefit from the expertise of experienced researchers.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="publications" aria-labelledby="publications-title">
+      <div class="wrap publications-inner">
+        <h2 id="publications-title">Publications</h2>
+        <p class="publications-intro">Explore research on force sensing in manual therapy, including studies that use FSTT® and research using other force-sensing equipment.</p>
+        <div class="publication-groups">
+          <details class="publication-group" name="publication-topics" id="biomechanics">
+            <summary>
+              <span class="publication-topic">Biomechanics</span>
+              <span class="publication-count">5 publications</span>
+            </summary>
+            <div class="publication-group-content">
+              <p>Uses FSTT® to study how forces are applied to the human body, and how they vary between techniques.</p>
+              <ul class="publication-list" role="list">
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2025</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.7899/JCE-24-10" target="_blank" rel="noopener">Comparison of force-time characteristics of prone cervicothoracic spinal manipulative therapy between chiropractic interns and chiropractors: a cross-sectional study</a></p>
+                    <p class="publication-citation">Perron F, Funabashi M, Gauthier J, Pagé I. J Chiropr Educ. 2025;39(1):eJCE-24-10.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2025</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-025-00585-0" target="_blank" rel="noopener">Efficacy of different biomechanical strategies for modulating force-time parameters of high-velocity low-amplitude spinal manipulation</a></p>
+                    <p class="publication-citation">Choi G, McGuinty A, Smith NM, Frangakis EM, Starmer D, Howarth SJ, et al. Chiropr Man Therap. 2025 Jun 11;33(1):25.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2023</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-023-00493-1" target="_blank" rel="noopener">Investigation of the factors influencing spinal manipulative therapy force transmission through the torso</a></p>
+                    <p class="publication-citation">Mikhail J, Funabashi M, Sobczak S, Descarreaux M, Pagé I. Chiropr Man Therap. 2023 Aug 7;31(1):24.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2022</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1016/j.jmpt.2022.03.012" target="_blank" rel="noopener">Effects of distinct force magnitude of spinal manipulative therapy on blood biomarkers of inflammation in asymptomatic adults</a></p>
+                    <p class="publication-citation">Duarte FCK, Funabashi M, Starmer D, Partata WA, West DWD, Kumbhare DA, et al. J Manipulative Physiol Ther. 2022 Jan;45(1):20-32.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2020</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-020-00346-1" target="_blank" rel="noopener">Assessing forces during spinal manipulation and mobilization: factors influencing the difference between forces at the patient-table and clinician-patient interfaces</a></p>
+                    <p class="publication-citation">Mikhail J, Funabashi M, Descarreaux M, Pagé I. Chiropr Man Therap. 2020;28(1):46.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="publication-group" name="publication-topics" id="clinical">
+            <summary>
+              <span class="publication-topic">Clinical</span>
+              <span class="publication-count">5 publications</span>
+            </summary>
+            <div class="publication-group-content">
+              <p>Combines FSTT® measurements with patient outcome data to investigate how treatment forces relate to changes in pain and function.</p>
+              <ul class="publication-list" role="list">
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2025</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-025-00575-2" target="_blank" rel="noopener">Preliminary insights into the effects of spinal manipulation therapy of different force magnitudes on the shoulder</a></p>
+                    <p class="publication-citation">Duarte FCK, Funabashi M, Starmer D, Partata WA. Chiropr Man Therap. 2025 Feb 18;33(1):8.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2025</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-025-00584-1" target="_blank" rel="noopener">Contextual factors related to aging determine force-based manipulation dosage: a prospective cross-sectional study</a></p>
+                    <p class="publication-citation">Maiers MJ, Sundin AR, Oster RJ, Kreul S, Becker WC, Crow WT, et al. Chiropr Man Therap. 2025;33(1).</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2023</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-023-00491-3" target="_blank" rel="noopener">Investigating force-time characteristics of prone thoracic SMT and self-reported patient outcome measures: a feasibility study</a></p>
+                    <p class="publication-citation">Choi G, Giuliano D, Tibbles A, Howarth SJ, Starmer D, Funabashi M. Chiropr Man Therap. 2023;31(1).</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2022</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1123/jab.2021-0255" target="_blank" rel="noopener">Characteristics of forces at the clinician-patient and patient-table interfaces during thoracic spinal manipulation in asymptomatic adults are consistent with deformable body mechanics</a></p>
+                    <p class="publication-citation">Thomas J, Murphy T, Tran S, Howarth SJ, Starmer D, Funabashi M. J Appl Biomech. 2022 Feb 1;38(1):39-46.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2021</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1016/j.clinbiomech.2021.105450" target="_blank" rel="noopener">Characterization of thoracic spinal manipulation and mobilization forces in older adults</a></p>
+                    <p class="publication-citation">Funabashi M, Son J, Pecora CG, Tran S, Lee J, Howarth SJ, Kawchuk G, de Luca K. Clin Biomech. 2021;89:105450.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="publication-group" name="publication-topics" id="education">
+            <summary>
+              <span class="publication-topic">Education</span>
+              <span class="publication-count">17 publications</span>
+            </summary>
+            <div class="publication-group-content">
+              <p>Uses FSTT® to study how manual therapy skills develop, how teaching and feedback affect performance, and whether improvements are retained over time.</p>
+              <ul class="publication-list" role="list">
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2025</span>
+                  <div>
+                    <p class="publication-title"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12153234/" target="_blank" rel="noopener">The role of force-sensing devices in spinal manipulative therapy research, education, and clinical practice</a></p>
+                    <p class="publication-citation">Funabashi M, Starmer D, Smith NM, Choi G, Dane A, Downie AS, et al. J Can Chiropr Assoc. 2025 Apr;69(1):6-15.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2025</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.7899/JCE-24-11" target="_blank" rel="noopener">Chiropractic students’ force-time parameters for chiropractic adjustments at the beginning and end of an academic term</a></p>
+                    <p class="publication-citation">Trowbridge M, Ward K, Smith M. J Chiropr Educ. 2025 Sep 23;39(1):eJCE-24-11.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2025</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-025-00577-0" target="_blank" rel="noopener">Chiropractic students’ characteristics influencing confidence and competence in modulating spinal manipulation force-time characteristics of specific target forces: a secondary analysis of a cross-sectional study</a></p>
+                    <p class="publication-citation">Nim C, Smith N, Starmer D, Wang S, Choi G, Alayed A, et al. Chiropr Man Therap. 2025 Apr 27;33(1):15.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2024</span>
+                  <div>
+                    <p class="publication-title"><a href="https://chiropractic.ca/wp-content/uploads/2024/09/D201059727_Chiro_68_2_04i_GleberzonP2.pdf" target="_blank" rel="noopener">The evolution of teaching chiropractic manual skills: part 2 – a narrative review and discussion of the impact of research evidence authored by faculty of the Canadian Memorial Chiropractic College</a></p>
+                    <p class="publication-citation">Gleberzon BJ, Ross JK, Kinsinger FS, Szaraz Z. J Can Chiropr Assoc. 2024 Aug;68(2):160-171.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2024</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-024-00557-w" target="_blank" rel="noopener">The association between students’ confidence and ability to modulate spinal manipulation force-time characteristics of specific target forces: a cross-sectional study</a></p>
+                    <p class="publication-citation">Nim C, Smith N, Starmer D, Wang S, Choi G, Alayed A, et al. Chiropr Man Therap. 2024 Nov 11;32(1):34.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2023</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1186/s12998-023-00505-0" target="_blank" rel="noopener">Can self-assessment and augmented feedback improve performance and learning retention in manual therapy: results from an experimental study</a></p>
+                    <p class="publication-citation">Pasquier M, Memari S, Lardon A, Descarreaux M. Chiropr Man Therap. 2023 Sep 12;31(1):35.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2023</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.7899/JCE-22-10" target="_blank" rel="noopener">Developing spinal manipulation psychomotor skills competency: a systematic review of teaching methods</a></p>
+                    <p class="publication-citation">de Kock E, Yelverton C, Myburgh C. J Chiropr Educ. 2023 Oct 1;37(2):116-123.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2022</span>
+                  <div>
+                    <p class="publication-title"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9536233/" target="_blank" rel="noopener">Development of a mannequin lab for clinical training in a chiropractic program</a></p>
+                    <p class="publication-citation">Owens EF Jr, Dever LL, Hosek RS, McGinnis JE, Wilder DG, Russell BS. J Chiropr Educ. 2022;36(2):147-156.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2021</span>
+                  <div>
+                    <p class="publication-title"><a href="https://depot-e.uqtr.ca/id/eprint/10294/1/eprint10294.pdf#page=99" target="_blank" rel="noopener">Learning spinal manipulation: objective and subjective assessment of performance</a></p>
+                    <p class="publication-citation">Pasquier M. Chapter 4 of Réponses cliniques individuelles aux traitements par manipulations vertébrales : influence de la fréquence et du dosage. Doctoral dissertation, Université de Montréal, 2021.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2021</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.7899/JCE-18-33" target="_blank" rel="noopener">A pilot study to determine the consistency of peak forces during cervical spine manipulation utilizing force-sensing table technology</a></p>
+                    <p class="publication-citation">Duquette SA, Starmer DJ, Plener JB, Gaudet DAG. J Chiropr Educ. 2021 Mar 1;35(1):8-13.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2020</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1016/j.jmpt.2019.12.010" target="_blank" rel="noopener">Learning spinal manipulation: objective and subjective assessment of performance</a></p>
+                    <p class="publication-citation">Pasquier M, Chéron C, Barbier G, Dugas C, Lardon A, Descarreaux M. J Manipulative Physiol Ther. 2020 Mar-Apr;43(3):189-196.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2019</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.7899/JCE-18-7" target="_blank" rel="noopener">Learning spinal manipulation: gender and expertise differences in biomechanical parameters, accuracy, and variability</a></p>
+                    <p class="publication-citation">Pasquier M, Barbier-Cazorla F, Audo Y, Descarreaux M, Lardon A. J Chiropr Educ. 2019 Mar;33(1):1-7.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2019</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.7899/JCE-18-15" target="_blank" rel="noopener">Effects of an 8-week physical exercise program on spinal manipulation biomechanical parameters in a cohort of chiropractic students</a></p>
+                    <p class="publication-citation">Lardon A, Pasquier M, Audo Y, Barbier-Cazorla F, Descarreaux M. J Chiropr Educ. 2019 Oct;33(2):118-124.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2016</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1016/j.jmpt.2016.02.010" target="_blank" rel="noopener">Changes in manipulative peak force modulation and time to peak thrust among first-year chiropractic students following a 12-week detraining period</a></p>
+                    <p class="publication-citation">Starmer DJ, Guist BP, Tuff TR, Warren SC, Williams MG. J Manipulative Physiol Ther. 2016 May;39(4):311-7.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2016</span>
+                  <div>
+                    <p class="publication-title"><a href="https://www.cureus.com/abstracts/153-force-sensing-table-technology-a-system-for-training-complex-manual-therapy-procedures" target="_blank" rel="noopener">Force-Sensing Table Technology: a system for training complex manual therapy procedures</a></p>
+                    <p class="publication-citation">Starmer D, Stainsby B, Ellul N, Lester S. Conference abstract. Cureus J Med Innov. 2016;8(2).</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2014</span>
+                  <div>
+                    <p class="publication-title">Enhanced learning of manipulation techniques using Force-Sensing Table Technology (FSTT)</p>
+                    <p class="publication-citation">Triano J, Giuliano D, Howard L, McGregor M. In: Proceedings of the World Federation of Chiropractic; 2014.</p>
+                  </div>
+                </li>
+                <li class="publication">
+                  <span class="publication-year" aria-hidden="true">2011</span>
+                  <div>
+                    <p class="publication-title"><a href="https://doi.org/10.1016/j.jmpt.2011.02.007" target="_blank" rel="noopener">Maturation in rate of high-velocity, low-amplitude force development</a></p>
+                    <p class="publication-citation">Triano JJ, Gissler T, Forgie M, Milwid D. J Manipulative Physiol Ther. 2011 Mar-Apr;34(3):173-80.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <p class="publication-source"><a href="https://guides.hsict.library.utoronto.ca/c.php?g=747961&amp;p=5422225" target="_blank" rel="noopener">Explore the FSTT® LibGuide <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const menu = document.getElementById("menu");
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    document.getElementById("nav").addEventListener("click", event => {
+      if (event.target.closest("a")) menu.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        menu.setAttribute("aria-expanded", "false");
+        menu.focus();
+      }
+    });
+
+    function openPublicationGroupFromHash() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target?.matches("details.publication-group")) target.open = true;
+    }
+    openPublicationGroupFromHash();
+    window.addEventListener("hashchange", openPublicationGroupFromHash);
+  </script>
+</body>
+</html>
