@@ -6,36 +6,23 @@
   <title>FSTT® Research</title>
   <link rel="stylesheet" href="fstt-brand.css">
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #133b32;
-      --forest: #0b352d;
-      --paper: #fcfcf7;
-      --mint: #eef3e9;
-      --muted: #435d53;
-      --line: #c8d6cc;
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-    }
 
     * { box-sizing: border-box }
     body, h1, h2, h3, p, ul { margin: 0 }
     body { line-height: 1.6 }
     a { color: inherit; text-underline-offset: .2em }
     a:hover { text-decoration-thickness: 2px }
-    :focus-visible { outline: 3px solid #ce8628; outline-offset: 4px }
     :target { scroll-margin-top: 1.5rem }
     .wrap { width: min(90%, 82rem); margin-inline: auto }
     .bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem }
     nav { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); align-items: center; font-size: .94rem; font-weight: 550 }
     nav a { text-decoration: none }
-    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: #497b4a; text-decoration-thickness: 2px; text-underline-offset: .5rem }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: .5rem }
     #menu { display: none }
 
     .research-hero {
-      color: var(--paper);
-      background: radial-gradient(ellipse at 12% 100%, #1b5140, var(--forest) 65%);
+      color: var(--white);
+      background: radial-gradient(ellipse at 12% 100%, var(--banner-glow), var(--banner-green) 65%);
       padding-block: clamp(1.5rem, 3vw, 2.5rem);
     }
 
@@ -43,12 +30,7 @@
     .research-intro,
     .publications-inner { max-width: 74rem }
 
-    h2 {
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 650;
-      line-height: 1.12;
-      letter-spacing: -.04em;
-    }
+    h2 { line-height: 1.12 }
 
     .research-intro {
       padding-block: clamp(2.5rem, 5vw, 4.5rem);
@@ -68,7 +50,7 @@
 
     .consortium p + p { margin-top: 1rem }
 
-    .publications { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: var(--mint) }
+    .publications { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: var(--brand-soft) }
     .publications-intro { max-width: 66ch; margin-top: .85rem; font-size: 1.075rem }
 
     .publication-groups { margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--line) }
@@ -87,7 +69,7 @@
 
     .publication-group summary::-webkit-details-marker { display: none }
     .publication-group summary:hover,
-    .publication-group[open] summary { background: #e4ede1 }
+    .publication-group[open] summary { background: var(--white) }
 
     .publication-group summary::after {
       width: .5rem;
@@ -101,14 +83,9 @@
 
     .publication-group[open] summary::after { margin-top: .25rem; transform: rotate(225deg) }
 
-    .publication-topic {
-      font-size: clamp(1.25rem, 2.25vw, 1.7rem);
-      font-weight: 650;
-      line-height: 1.2;
-      letter-spacing: -.03em;
-    }
+    .publication-topic { color: var(--brand); line-height: 1.2 }
 
-    .publication-count { color: var(--muted); font-size: .88rem }
+    .publication-count { color: var(--ink); font-size: .88rem }
 
     .publication-group-content {
       display: grid;
@@ -118,7 +95,7 @@
       padding: 1.25rem clamp(.35rem, 1.5vw, 1.15rem) 1.5rem;
     }
 
-    .publication-group-content > p { max-width: 35ch; color: var(--muted) }
+    .publication-group-content > p { max-width: 35ch; color: var(--ink) }
     .publication-list { padding: 0; list-style: none; border-top: 1px solid var(--line) }
 
     .publication {
@@ -130,10 +107,10 @@
       line-height: 1.45;
     }
 
-    .publication-year { color: var(--muted); font-size: .93rem; font-weight: 650; font-variant-numeric: tabular-nums }
+    .publication-year { color: var(--ink); font-size: .93rem; font-weight: 650; font-variant-numeric: tabular-nums }
     .publication-title { font-size: 1.045rem; font-weight: 650; overflow-wrap: anywhere }
-    .publication-title a { text-decoration-color: #668873 }
-    .publication-citation { margin-top: .3rem; color: var(--muted); font-size: .91rem; overflow-wrap: anywhere }
+    .publication-title a { text-decoration-color: var(--brand) }
+    .publication-citation { margin-top: .3rem; color: var(--ink); font-size: .91rem; overflow-wrap: anywhere }
     .publication-source { margin-top: 2.25rem; font-weight: 650 }
 
     @media (max-width: 900px) {

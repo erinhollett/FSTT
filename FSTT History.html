@@ -6,35 +6,22 @@
   <title>FSTT® History</title>
   <link rel="stylesheet" href="fstt-brand.css">
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #133b32;
-      --forest: #0b352d;
-      --paper: #fcfcf7;
-      --mint: #eef3e9;
-      --lime: #daee8d;
-      --line: #c8d6cc;
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-    }
     * { box-sizing: border-box }
     body, h1, h2, h3, p, ul { margin: 0 }
     body { line-height: 1.6 }
     a { color: inherit; text-underline-offset: .2em }
     a:hover { text-decoration-thickness: 2px }
-    :focus-visible { outline: 3px solid #ce8628; outline-offset: 4px }
     :target { scroll-margin-top: 1.5rem }
     .wrap { width: min(90%, 82rem); margin-inline: auto }
     .bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem }
     nav { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); align-items: center; font-size: .94rem; font-weight: 550 }
     nav a { text-decoration: none }
-    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: #497b4a; text-decoration-thickness: 2px; text-underline-offset: .5rem }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: .5rem }
     #menu { display: none }
 
     .history-hero {
-      color: var(--paper);
-      background: radial-gradient(ellipse at 12% 100%, #1b5140, var(--forest) 65%);
+      color: var(--white);
+      background: radial-gradient(ellipse at 12% 100%, var(--banner-glow), var(--banner-green) 65%);
       padding-block: clamp(1.5rem, 3vw, 2.5rem);
     }
 
@@ -69,7 +56,7 @@
     .team {
       padding-block: clamp(2.75rem, 5vw, 5rem);
       border-top: 1px solid var(--line);
-      background: var(--paper);
+      background: var(--white);
     }
 
     .team .wrap {
@@ -78,9 +65,7 @@
 
     .team h2 {
       margin-bottom: clamp(2rem, 4vw, 3.5rem);
-      font-size: clamp(1.75rem, 3.1vw, 3.15rem);
       line-height: 1.08;
-      letter-spacing: -.045em;
     }
 
     .team ul {
@@ -99,7 +84,7 @@
       width: min(100%, 15rem);
       margin: 0 auto 1.1rem;
       overflow: hidden;
-      background: #e4efdf;
+      background: var(--brand-soft);
       border-radius: 1.25rem;
     }
 
@@ -113,8 +98,6 @@
     }
 
     .team h3 {
-      font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-      letter-spacing: -.025em;
       line-height: 1.2;
     }
 

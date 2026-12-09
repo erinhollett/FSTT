@@ -7,14 +7,6 @@
     <style>
       /* Base styles */
       :root {
-        --ink: #133b32;
-        --dark: #0b352d;
-        --paper: #fcfcf7;
-        --accent: #daee8d;
-        --line: #c8d6cc;
-        color: var(--ink);
-        background: var(--paper);
-        font-family: Inter, "Segoe UI", Arial, sans-serif;
         font-size: 16px;
       }
 
@@ -37,13 +29,6 @@
 
       a {
         color: inherit;
-      }
-
-      a:focus-visible,
-      button:focus-visible,
-      iframe:focus-visible {
-        outline: 3px solid #d18319;
-        outline-offset: 5px;
       }
 
       .wrap {
@@ -78,7 +63,7 @@
         content: "";
         bottom: -.45rem;
         height: 2px;
-        background: #497b4a;
+        background: var(--brand);
         left: 0;
         right: 0;
       }
@@ -89,8 +74,8 @@
 
       /* Hero */
       .hero {
-        color: var(--paper);
-        background: radial-gradient(ellipse at 78% 59%, #1c5442 0%, #103e33 32%, var(--dark) 69%);
+        color: var(--white);
+        background: radial-gradient(ellipse at 78% 59%, #1c5442 0%, #103e33 32%, var(--banner-green) 69%);
         overflow: hidden;
       }
 
@@ -110,8 +95,8 @@
       .tagline {
         margin-top: 1.2rem;
         max-width: 36ch;
-        color: var(--accent);
-        font: italic clamp(1.35rem, 2.1vw, 2rem)/1.28 Georgia, serif;
+        color: var(--brand-soft);
+        font: italic clamp(1.35rem, 2.1vw, 2rem)/1.28 var(--brand-font);
         text-wrap: balance;
       }
 
@@ -134,14 +119,14 @@
       }
 
       .primary {
-        background: var(--accent);
-        color: var(--dark);
+        background: var(--brand-soft);
+        color: var(--brand-dark);
         padding: .65rem 1.2rem;
         border-radius: 4px;
       }
 
       .primary:hover {
-        background: #effaad;
+        background: var(--white);
       }
 
       .secondary:hover {
@@ -152,7 +137,7 @@
         width: 21px;
         height: 21px;
         border-radius: 50%;
-        border: 1px solid #9abeab;
+        border: 1px solid var(--brand-soft);
         display: grid;
         place-items: center;
       }
@@ -175,7 +160,7 @@
         content: "";
         position: absolute;
         inset: 0 -4%;
-        background-image: radial-gradient(#a9d1a344 1px, transparent 1.3px);
+        background-image: radial-gradient(#eef6e844 1px, transparent 1.3px);
         background-size: 20px 20px;
         mask-image: radial-gradient(ellipse, #000 20%, transparent 73%);
         z-index: -1;
@@ -209,12 +194,12 @@
       }
 
       .prose p:first-child:first-letter {
-        font-family: Georgia, serif;
+        font-family: var(--brand-font);
         float: left;
         font-size: 4.1rem;
         line-height: .78;
         margin: .15em .09em 0 0;
-        color: #2f6551;
+        color: var(--brand);
       }
 
       .intro {
@@ -230,8 +215,6 @@
 
       #training-title {
         margin-bottom: 1rem;
-        font: 500 clamp(1.75rem, 2.5vw, 2.5rem)/1.12 Georgia, serif;
-        letter-spacing: -.035em;
       }
 
       .training-player {
@@ -256,8 +239,8 @@
 
       /* Audience sections */
       .audiences {
-        background: #edf2e8;
-        border-block: 1px solid #dce4d5;
+        background: var(--brand-soft);
+        border-block: 1px solid var(--line);
       }
 
       .roles {
@@ -277,14 +260,12 @@
         position: absolute;
         inset-block: 0;
         left: calc(-1 * var(--half-gap));
-        border-left: 1px solid #bdcbbf;
+        border-left: 1px solid var(--line);
       }
 
-      h2,
+      main h2,
       .media-articles h3 {
-        font-size: clamp(1.65rem, 2.55vw, 2.55rem);
-        font-weight: 550;
-        letter-spacing: -.045em;
+        font-size: clamp(1.8rem, 3vw, 2.25rem);
         line-height: 1.15;
       }
 
@@ -304,7 +285,7 @@
       .reach-grid {
         display: grid;
         grid-template-columns: .85fr 1.15fr;
-        gap: 6%;
+        column-gap: 6%;
         align-items: center;
         padding-block: 4.5rem;
       }
@@ -329,15 +310,167 @@
       }
 
       .reach {
-        background: var(--dark);
-        color: white;
+        background: var(--brand-dark);
+        color: var(--white);
+      }
+
+      .reach-grid {
+        row-gap: clamp(1.5rem, 4vw, 2.6rem);
       }
 
       .reach h2 {
-        color: var(--accent);
-        font-family: Georgia, serif;
-        font-weight: 400;
-        font-size: clamp(2.25rem, 3.6vw, 3.7rem);
+        color: var(--brand-soft);
+      }
+
+      .reach-map {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 68rem);
+      }
+
+      .reach .reach-map-instructions {
+        margin-bottom: .75rem;
+        font-size: .9rem;
+      }
+
+      .reach-map-caption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: .6rem 1.4rem;
+        font-size: .9rem;
+      }
+
+      .reach-map-plot {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        aspect-ratio: 1440 / 823;
+        background: #f8faf7;
+      }
+
+      .reach-map-image {
+        position: absolute;
+        inset: 0 auto auto 0;
+        display: block;
+        width: 100%;
+        height: auto;
+        pointer-events: none;
+      }
+
+      .reach-map-leaders {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .reach-map-leaders path {
+        fill: none;
+        stroke: #697f6c;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .reach-map-pin {
+        position: absolute;
+        display: grid;
+        place-items: end center;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 0;
+        border-radius: .2rem;
+        background: transparent;
+        color: var(--brand);
+        transform: translate(-50%, -100%);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .reach-map-pin--home,
+      .reach-map-pin[aria-expanded="true"] {
+        color: var(--banner-green);
+        z-index: 1;
+      }
+
+      .reach-map-pin:focus-visible {
+        z-index: 2;
+      }
+
+      .reach-map-pin svg {
+        display: block;
+        width: clamp(16px, 2.4vw, 25px);
+        height: auto;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .reach-map-pin svg path {
+        fill: currentColor;
+        stroke: var(--white);
+        stroke-width: 1.25;
+      }
+
+      .reach-map-pin svg circle {
+        fill: var(--white);
+      }
+
+      .reach-map-popup {
+        position: absolute;
+        z-index: 3;
+        width: max-content;
+        max-width: min(15.5rem, calc(100% - 1rem));
+        padding: .65rem .8rem;
+        color: var(--banner-green);
+        background: var(--white);
+        border: 1px solid #c8d8c6;
+        border-radius: .35rem;
+        box-shadow: 0 .2rem .7rem #0b352d24;
+        font-size: .875rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .reach-map-popup span {
+        display: block;
+        margin-top: .15rem;
+      }
+
+      .reach-map-caption {
+        color: var(--brand-soft);
+        margin-top: .65rem;
+      }
+
+      .reach-map-credit {
+        font-size: .8rem;
+      }
+
+      .reach-map-locations {
+        margin-top: .65rem;
+        font-size: .9rem;
+      }
+
+      .reach-map-locations summary {
+        width: fit-content;
+        text-decoration: underline;
+        text-underline-offset: .2em;
+        cursor: pointer;
+      }
+
+      .reach-map-locations ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: .65rem 1.4rem;
+        list-style: none;
+        margin-top: .85rem;
+        padding: 0;
+      }
+
+      .reach-map-locations li span {
+        display: block;
+        color: var(--brand-soft);
       }
 
       /* Media gallery */
@@ -372,6 +505,7 @@
       }
 
       .media-articles h3 {
+        color: var(--brand);
         margin: 0 0 1.2rem;
       }
 
@@ -393,18 +527,18 @@
         padding: 1rem 1.15rem;
         border: 1px solid var(--line);
         border-radius: .45rem;
-        background: #edf2e8;
+        background: var(--brand-soft);
         text-decoration: none;
       }
 
       .media-article-list a:hover {
-        border-color: #73977b;
-        background: #e5edde;
+        border-color: var(--brand);
+        background: var(--white);
       }
 
       .media-article-source {
         grid-column: 1 / -1;
-        color: #415d50;
+        color: var(--ink);
         font-size: .875rem;
       }
 
@@ -638,8 +772,8 @@
         </div>
       </section>
 
-      <section class="wrap professions">
-        <h2>Broad implications across manual therapy professions:</h2>
+      <section class="wrap professions" aria-labelledby="professions-title">
+        <h2 id="professions-title">Broad implications across manual therapy professions:</h2>
         <ul>
           <li>Physiotherapists</li>
           <li>Chiropractors</li>
@@ -650,10 +784,43 @@
         </ul>
       </section>
 
-      <section class="reach">
+      <section class="reach" id="worldwide-reach" aria-labelledby="reach-title">
         <div class="wrap reach-grid">
-          <h2>FSTT®’s Worldwide Reach</h2>
+          <h2 id="reach-title">FSTT®’s Worldwide Reach</h2>
           <p>Leading chiropractic schools have adopted FSTT® as part of their curriculum. As of 2026, FSTT® is used by <strong>20</strong> chiropractic and manual therapy institutions across North America, the United Kingdom, France, Australia, and Sweden.</p>
+
+          <div class="reach-map" hidden>
+            <p class="reach-map-instructions" id="reach-map-instructions">Select a pin to see the institution and city.</p>
+
+            <figure aria-label="Interactive map of FSTT® locations" aria-describedby="reach-map-instructions">
+              <div class="reach-map-plot">
+                <img class="reach-map-image" src="media/fstt-world-map.webp" width="1440" height="823" loading="lazy" alt="">
+                <svg class="reach-map-leaders" viewBox="0 0 1440 823" aria-hidden="true" focusable="false"></svg>
+                <div class="reach-map-popup" id="reach-map-popup" hidden>
+                  <strong></strong>
+                  <span></span>
+                </div>
+              </div>
+              <figcaption class="reach-map-caption">
+                <span>Pins mark representative institution locations and additional campuses where FSTT® use is confirmed.</span>
+                <span class="reach-map-credit">Map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a> and <a href="https://www.geonames.org/">GeoNames</a></span>
+              </figcaption>
+            </figure>
+
+            <details class="reach-map-locations">
+              <summary>View all locations</summary>
+              <ul></ul>
+            </details>
+
+            <template id="reach-map-pin">
+              <button class="reach-map-pin" type="button" aria-controls="reach-map-popup" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 23s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Z"></path>
+                  <circle cx="12" cy="10" r="2.2"></circle>
+                </svg>
+              </button>
+            </template>
+          </div>
         </div>
       </section>
 
@@ -816,5 +983,6 @@
         }
       });
     </script>
+    <script src="fstt-reach-map.js" defer></script>
   </body>
 </html>

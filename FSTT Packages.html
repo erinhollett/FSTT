@@ -5,46 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FSTT® Packages</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #133b32;
-      --forest: #0b352d;
-      --paper: #fcfcf7;
-      --mint: #eef3e9;
-      --lime: #daee8d;
-      --line: #c8d6cc;
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-    }
     * { box-sizing: border-box }
     body, h1, h2, h3, p, ul { margin: 0 }
     body { line-height: 1.6 }
     a { color: inherit; text-underline-offset: .2em }
     a:hover { text-decoration-thickness: 2px }
-    :focus-visible { outline: 3px solid #ce8628; outline-offset: 4px }
     :target { scroll-margin-top: 1.5rem }
     .wrap { width: min(90%, 82rem); margin-inline: auto }
     .bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem }
     nav { display: flex; gap: clamp(1.2rem, 2.5vw, 2.8rem); align-items: center; font-size: .94rem; font-weight: 550 }
     nav a { text-decoration: none }
-    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: #497b4a; text-decoration-thickness: 2px; text-underline-offset: .5rem }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: .5rem }
     #menu { display: none }
-    .overview { background: radial-gradient(ellipse at 12% 100%, #1b5140, var(--forest) 65%); color: var(--paper) }
+    .overview { background: radial-gradient(ellipse at 12% 100%, var(--banner-glow), var(--banner-green) 65%); color: var(--white) }
     .overview-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; padding-block: clamp(3rem, 5.5vw, 5.5rem) }
-    .title-block:before { display: block; content: ""; width: 3rem; height: 2px; margin-bottom: 1.8rem; background: var(--lime) }
-    h2 { font-weight: 550; font-size: clamp(1.9rem, 3.1vw, 3.2rem); letter-spacing: -.05em; line-height: 1.12 }
-    h3 { font-weight: 600; font-size: clamp(1.15rem, 1.65vw, 1.6rem); letter-spacing: -.032em; line-height: 1.25 }
-    .comparison { padding: clamp(1.1rem, 2.6vw, 2.3rem); border: 1px solid #60836c; border-radius: 7px; background: #123e33 }
-    .comparison h2 { margin-bottom: 1.3rem; font-size: clamp(1.5rem, 2vw, 2rem) }
+    .title-block:before { display: block; content: ""; width: 3rem; height: 2px; margin-bottom: 1.8rem; background: var(--brand-soft) }
+    h2 { line-height: 1.12 }
+    h3 { line-height: 1.25 }
+    .comparison { padding: clamp(1.1rem, 2.6vw, 2.3rem); border: 1px solid rgb(255 255 255 / 35%); border-radius: 7px; background: var(--brand-dark) }
+    .comparison h2 { color: inherit; margin-bottom: 1.3rem }
     table { border-collapse: collapse; width: 100%; table-layout: fixed; line-height: 1.32; font-size: 1rem }
     th, td { padding: .62rem .3rem; text-align: center; vertical-align: middle }
     th:first-child { width: 51%; text-align: left; padding-left: 0 }
-    thead th { color: #e7f4b8; font-weight: 600; font-size: .93rem; padding-top: 0 }
-    tbody tr { border-top: 1px solid #426655 }
+    thead th { color: var(--brand-soft); font-weight: 600; font-size: .93rem; padding-top: 0 }
+    tbody tr { border-top: 1px solid rgb(255 255 255 / 35%) }
     tbody th { font-weight: 400 }
-    td { font-size: 1.12rem; font-weight: 600; color: var(--lime) }
-    .absent { color: #b4c7bb; font-weight: 400 }
+    td { font-size: 1.12rem; font-weight: 600; color: var(--brand-soft) }
+    .absent { color: var(--brand-soft); font-weight: 400 }
     .warranty, .separate { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5.5rem); padding-block: clamp(3rem, 5.5vw, 5rem) }
     .package {
       padding-block: clamp(2.25rem, 5vw, 5rem);
@@ -72,7 +59,7 @@
       bottom: .5rem;
       max-width: calc(100% - 1rem);
       padding: .25rem .5rem;
-      background: var(--paper);
+      background: var(--white);
       color: var(--ink);
       font-size: .875rem;
       line-height: 1.35;
@@ -89,7 +76,7 @@
       padding-top: 1.5rem;
     }
     .dual .package .specs { grid-template-columns: minmax(0, 65ch) }
-    .compare-band { background: var(--forest); color: var(--paper); padding-block: clamp(2rem, 4vw, 4rem) }
+    .compare-band { background: var(--brand-dark); color: var(--white); padding-block: clamp(2rem, 4vw, 4rem) }
     .compare-band .comparison { border: none; background: transparent; padding: 0 }
     .package .specs section { padding: 0; border: none }
     .package-title h2 { max-width: 11em }
@@ -101,16 +88,16 @@
     .specs h3 { margin-bottom: .65rem }
     .specs ul { padding-left: 1.25rem }
     .specs li { padding-left: .2rem; margin-block: .2rem }
-    li::marker { color: #597c52 }
+    li::marker { color: var(--brand) }
     .specs ul + p, .specs p + ul { margin-top: .75rem }
     .separate-link { display: inline-block; margin-top: .6rem }
-    .dual { background: var(--mint); border-block: 1px solid #dce5d9 }
-    .dual .package-photo figcaption { background: var(--mint) }
+    .dual { background: var(--brand-soft); border-block: 1px solid var(--line) }
+    .dual .package-photo figcaption { background: var(--brand-soft) }
     .warranty { align-items: start; padding-block: clamp(2.5rem, 4vw, 4rem); border-bottom: 1px solid var(--line) }
     .warranty p { max-width: 65ch }
     .separate { align-items: start }
     .products { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
-    .product { padding: 1.4rem; border: 1px solid var(--line); border-top: 3px solid #73977b; border-radius: 4px }
+    .product { padding: 1.4rem; border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: 4px }
     @media (max-width: 900px) {
       .overview-grid, .warranty, .separate { grid-template-columns: .72fr 1.28fr; gap: 2rem }
       .products { grid-template-columns: 1fr }
@@ -131,13 +118,12 @@
       thead th { font-size: .89rem }
       th:first-child { width: 48% }
       .package-title p { max-width: none }
-      .package-title h2 { max-width: none }
+      .package-title h2 { max-width: none; font-size: clamp(2.1rem, 7.5vw, 3rem) }
       }
     .overview .overview-grid { display: block; padding-block: clamp(1.5rem, 3vw, 2.5rem) }
     .overview .title-block:before { display: none }
     @media (max-width: 680px) {
       .package-title { grid-template-columns: minmax(0, 1fr); gap: 0 }
-      .package-title h2 { font-size: clamp(2.1rem, 7.5vw, 3rem) }
       .package-photo { grid-column: 1; grid-row: 2; margin-block: 1.2rem .4rem }
       .package .specs { grid-template-columns: 1fr; gap: 1.5rem }
     }
