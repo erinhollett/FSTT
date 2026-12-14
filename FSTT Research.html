@@ -41,14 +41,17 @@
 
     .consortium {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: clamp(1rem, 4vw, 4rem);
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.25rem, 4vw, 4rem);
       margin-top: clamp(1.75rem, 3.7vw, 3.2rem);
       padding-top: clamp(1.75rem, 3.7vw, 3.2rem);
       border-top: 1px solid var(--line);
     }
 
+    .consortium h2 { margin-bottom: 1rem }
     .consortium p + p { margin-top: 1rem }
+    .consortium-photo { display: block; width: 100%; height: auto; border-radius: 7px }
 
     .publications { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: var(--brand-soft) }
     .publications-intro { max-width: 66ch; margin-top: .85rem; font-size: 1.075rem }
@@ -161,11 +164,12 @@
     <div class="wrap research-intro">
       <p class="research-lead">The Canadian Memorial Chiropractic College (CMCC) is committed to a culture of research and innovation aimed at advancing the chiropractic profession.</p>
       <section class="consortium" aria-labelledby="consortium-title">
-        <h2 id="consortium-title">FSTT® Consortium</h2>
         <div>
+          <h2 id="consortium-title">FSTT® Consortium</h2>
           <p>The FSTT® Consortium brings together institutions internationally to study the force-time characteristics of spinal manipulation and how practitioners learn to control and adapt their performance.</p>
           <p>By developing consistent research methods and pooling resources, the consortium aims to make findings more comparable across studies and explore their applicability across different settings. This collaboration also helps institutions with smaller research capacities participate in joint projects and benefit from the expertise of experienced researchers.</p>
         </div>
+        <img class="consortium-photo" src="media/research-force-data-collection.webp" width="1280" height="904" alt="One person works at an FSTT table with a mannequin while another operates the computer." loading="lazy" decoding="async">
       </section>
     </div>
 

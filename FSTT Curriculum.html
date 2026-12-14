@@ -41,7 +41,7 @@
       width: 59%;
       height: 100%;
       object-fit: cover;
-      object-position: center 55%;
+      object-position: center 70%;
       mask-image: linear-gradient(to right, transparent, #0003 12%, #000c 34%, #000 52%);
     }
     @media (max-width: 760px) {
@@ -132,7 +132,14 @@
     .gallery-picker button { min-height: 44px; padding: 3px; border: 2px solid transparent; background: transparent; cursor: pointer }
     .gallery-picker button[aria-pressed="true"] { border-color: var(--ink) }
     .gallery-picker button:hover { background: var(--brand-soft) }
+    .practice-photo .gallery-picker {
+      grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+      grid-auto-flow: row;
+    }
     .practice-photo .gallery-picker img { aspect-ratio: 4 / 3; object-fit: cover }
+    @media (max-width: 480px) {
+      .practice-photo .gallery-picker { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+    }
   </style>
   <link rel="stylesheet" href="fstt-brand.css">
 </head>
@@ -154,8 +161,8 @@
         <h1>FSTT® <em>Curriculum</em></h1>
         <p>FSTT® is integrated into CMCC&#x27;s core curriculum, supporting the development of manual therapy skills before students enter their clinical internship.</p>
       </div>
-      <img class="hero-photo" src="media/curriculum-lab-practice.webp" width="1600" height="1067"
-           alt="A group watches a participant practise on a training mannequin in the FSTT lab.">
+      <img class="hero-photo" src="media/curriculum-lab-practice.webp" width="1920" height="1281"
+           alt="Students practise on training mannequins at FSTT tables in CMCC's Treatment Skills Development Lab.">
     </section>
     <section class="section wrap">
       <div class="columns lab-layout">
@@ -189,6 +196,9 @@
           <h2>Curriculum Overview</h2>
           <div class="practice-photo photo-gallery" data-picker-label="Choose a curriculum practice photograph">
             <div class="gallery-stage">
+              <img src="media/curriculum-group-demonstration.webp" width="1120" height="747" alt="A group observes an instructor-led demonstration with a training mannequin at an FSTT table." loading="lazy" decoding="async">
+              <img src="media/curriculum-learner-mannequin-practice.webp" width="700" height="1050" alt="A learner works with the head of a training mannequin while another person observes." loading="lazy" decoding="async">
+              <img src="media/curriculum-peer-practice.webp" width="1120" height="747" alt="One learner supports a classmate’s foot and ankle during practice at a treatment table." loading="lazy" decoding="async">
               <img width="1001" height="722" loading="lazy" decoding="async" alt="Four views show a practitioner positioning a mannequin on its side, back and front and placing hands on its head and torso." src="media/mannequin-practice.webp">
               <img width="1111" height="774" loading="lazy" decoding="async" alt="An instructor demonstrates a technique with a participant lying face down on a treatment table." src="media/curriculum-instructor-demonstration.webp">
               <img width="1200" height="896" loading="lazy" decoding="async" alt="A practitioner demonstrates hand placement on the back of a participant lying face down." src="media/curriculum-participant-practice.webp">

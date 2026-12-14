@@ -65,6 +65,9 @@
     .metrics { padding-block: clamp(3rem, 6vw, 6rem) }
     .metrics-intro { grid-template-columns: 1.1fr 1fr; align-items: start; row-gap: 1.1rem }
     .metrics-intro p { max-width: 67ch; margin-top: 1.1rem }
+    .metrics-photo { display: block; width: 100%; height: auto; border-radius: 7px }
+    .metrics-profile { margin-top: clamp(1.75rem, 4vw, 3.5rem); align-items: center }
+    .metrics-profile .section-lead { margin-top: 0 }
     .profile { margin: 0 }
     .profile img { display: block; width: 100%; height: auto }
     .section-lead { margin: 2.8rem 0 1.1rem; font-weight: 600; font-size: 1.13rem }
@@ -129,7 +132,12 @@
     <div class="metrics-intro">
       <div>
         <h2 id="metrics-title">Understanding the output metrics</h2>
-        <p>FSTT® software records force measurements during each procedure and displays the force profile immediately after. This graph shows how force changes over time throughout the procedure. Force profiles for many different manual therapy procedures can be recorded; however, the most common use-case is high-velocity, low-amplitude (HVLA) manipulation.</p>
+        <p>FSTT® software records force measurements during each procedure and displays the force profile immediately after. The graph below shows how force changes over time throughout the procedure. Force profiles for many different manual therapy procedures can be recorded; however, the most common use-case is high-velocity, low-amplitude (HVLA) manipulation.</p>
+      </div>
+      <img class="metrics-photo" src="media/system-feedback-demonstration.webp" width="960" height="640" alt="An instructor points to the FSTT feedback display while learners watch beside a training mannequin." loading="lazy" decoding="async">
+    </div>
+    <div class="metrics-intro metrics-profile">
+      <div>
         <p class="section-lead">For HVLA manipulation, measurements fall into three categories:</p>
         <ol class="categories">
           <li><strong>Force metrics:</strong> Describe the magnitude of the forces at key events</li>

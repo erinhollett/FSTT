@@ -196,9 +196,10 @@
       .prose p:first-child:first-letter {
         font-family: var(--brand-font);
         float: left;
-        font-size: 4.1rem;
-        line-height: .78;
-        margin: .15em .09em 0 0;
+        font-size: 3.75rem;
+        font-weight: 700;
+        line-height: .76;
+        margin: .1em .13em 0 0;
         color: var(--brand);
       }
 
@@ -213,8 +214,21 @@
         scroll-margin-top: 1.5rem;
       }
 
-      #training-title {
-        margin-bottom: 1rem;
+      .training-heading {
+        margin: 0 0 .625rem;
+        color: var(--ink);
+        font-size: 1.12rem;
+        font-weight: 700;
+        line-height: 1.18;
+      }
+
+      .professions {
+        margin-top: 1.25rem;
+      }
+
+      .professions ol {
+        margin: 0;
+        padding-inline-start: 1.25rem;
       }
 
       .training-player {
@@ -280,33 +294,13 @@
         object-fit: contain;
       }
 
-      /* Professions and worldwide reach */
-      .professions,
+      /* Worldwide reach */
       .reach-grid {
         display: grid;
         grid-template-columns: .85fr 1.15fr;
         column-gap: 6%;
         align-items: center;
         padding-block: 4.5rem;
-      }
-
-      .professions h2 {
-        max-width: 15em;
-      }
-
-      .professions ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .65rem;
-        padding: 0;
-        list-style: none;
-      }
-
-      .professions li {
-        padding: .45rem .9rem;
-        border: 1px solid var(--line);
-        border-radius: 2rem;
-        font-size: .98rem;
       }
 
       .reach {
@@ -508,40 +502,78 @@
 
       .media-article-list {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: .85rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
         padding: 0;
         list-style: none;
       }
 
       .media-article-list a {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-content: start;
-        align-items: baseline;
-        gap: .3rem .85rem;
+        grid-template-columns: clamp(3.75rem, 6.8vw, 5.75rem) minmax(0, 1fr) auto;
         height: 100%;
-        padding: 1rem 1.15rem;
+        align-items: center;
+        gap: clamp(.65rem, 2.6vw, 1.3rem);
+        padding: clamp(.6rem, 1.7vw, .9rem);
         border: 1px solid var(--line);
-        border-radius: .45rem;
-        background: var(--brand-soft);
+        border-radius: .5rem;
+        background: var(--white);
         text-decoration: none;
       }
 
       .media-article-list a:hover {
         border-color: var(--brand);
-        background: var(--white);
+        background: var(--brand-soft);
       }
 
-      .media-article-source {
-        grid-column: 1 / -1;
-        color: var(--ink);
-        font-size: .875rem;
+      .media-article-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+        background: var(--brand-soft);
+        border-radius: .3rem;
+      }
+
+      .media-article-details {
+        display: grid;
+        gap: .38rem;
       }
 
       .media-article-title {
+        font-size: clamp(.92rem, 2.2vw, 1.125rem);
         font-weight: 650;
-        line-height: 1.35;
+        line-height: 1.28;
+        overflow-wrap: anywhere;
+      }
+
+      .media-article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .15rem .6rem;
+        color: var(--brand-dark);
+        font-size: .8rem;
+        line-height: 1.4;
+      }
+
+      .media-article-date {
+        white-space: nowrap;
+      }
+
+      .media-article-date::before {
+        content: "·";
+        margin-inline-end: .6rem;
+      }
+
+      .media-article-arrow {
+        display: grid;
+        place-items: center;
+        width: 1.8rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--brand-soft);
+        color: var(--brand);
       }
 
       .media-article-list a:hover .media-article-title {
@@ -549,14 +581,36 @@
         text-underline-offset: .18em;
       }
 
-      @media (max-width: 960px) {
-        .media-article-list {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+      @media (max-width: 500px) {
+        .media-article-list a {
+          position: relative;
+          grid-template-columns: 3rem minmax(0, 1fr);
+          align-items: start;
+          gap: .6rem;
+        }
+
+        .media-article-meta {
+          display: grid;
+          padding-inline-end: 1.25rem;
+        }
+
+        .media-article-date::before {
+          content: none;
+        }
+
+        .media-article-arrow {
+          position: absolute;
+          inset: auto .55rem .55rem auto;
+          width: 1.25rem;
         }
       }
 
       /* Responsive layouts */
       @media (max-width: 830px) {
+        .media-article-list {
+          grid-template-columns: 1fr;
+        }
+
         .bar {
           min-height: 65px;
         }
@@ -646,7 +700,6 @@
         }
 
         .roles,
-        .professions,
         .reach-grid {
           display: grid;
           grid-template-columns: 1fr;
@@ -671,8 +724,7 @@
           padding-block: 2.7rem;
         }
 
-        .media-videos,
-        .media-article-list {
+        .media-videos {
           grid-template-columns: 1fr;
         }
       }
@@ -735,7 +787,7 @@
         </div>
 
         <section id="training-video" aria-labelledby="training-title">
-          <h2 id="training-title">Watch the Training Video</h2>
+          <h2 id="training-title" class="training-heading">Watch the Training Video</h2>
           <iframe
             class="training-player"
             title="FSTT® Training Video"
@@ -744,6 +796,19 @@
             allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
             allowfullscreen
           ></iframe>
+
+          <section class="professions" aria-labelledby="professions-title">
+            <h3 id="professions-title" class="training-heading">Broad implications across manual therapy professions:</h3>
+            <ol>
+              <li>Chiropractors</li>
+              <li>Physiotherapists</li>
+              <li>Naprapaths</li>
+              <li>Massage therapists</li>
+              <li>Osteopaths</li>
+              <li>Naturopaths</li>
+              <li>Athletic therapists</li>
+            </ol>
+          </section>
         </section>
       </section>
 
@@ -767,19 +832,6 @@
             <p>FSTT® allows researchers to examine how manual therapy skills are developed and retained. Objective force, time, and force-time measurements provide a basis for comparing performance, evaluating teaching approaches, and studying how learners respond to practice and feedback.</p>
           </article>
         </div>
-      </section>
-
-      <section class="wrap professions" aria-labelledby="professions-title">
-        <h2 id="professions-title">Broad implications across manual therapy professions:</h2>
-        <ul>
-          <li>Chiropractors</li>
-          <li>Physiotherapists</li>
-          <li>Naprapaths</li>
-          <li>Massage therapists</li>
-          <li>Osteopaths</li>
-          <li>Naturopaths</li>
-          <li>Athletic therapists</li>
-        </ul>
       </section>
 
       <section class="reach" id="worldwide-reach" aria-labelledby="reach-title">
@@ -883,59 +935,115 @@
           <h3 id="media-articles-title">Articles and Reports</h3>
           <ul class="media-article-list" role="list">
             <li>
+              <a href="https://centreforfacdev.ca/exploring-institutional-membership-with-the-canadian-memorial-chiropractic-college/" target="_blank" rel="noopener">
+                <img class="media-article-image" src="media/article-thumbnails/cmcc-campus.webp"
+                  width="256" height="177" alt="" loading="lazy" decoding="async">
+                <span class="media-article-details">
+                  <span class="media-article-title">Exploring Institutional Membership with the Canadian Memorial Chiropractic College</span>
+                  <span class="media-article-meta">
+                    <span class="media-article-source">Centre for Faculty Development</span>
+                    <time class="media-article-date" datetime="2024-11-13">November 13, 2024</time>
+                  </span>
+                </span>
+                <span class="media-article-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
               <a href="https://www.scuhs.edu/front-page-news/lacc-fstt-blog/" target="_blank" rel="noopener">
-                <span class="media-article-source">Southern California University of Health Sciences</span>
-                <span class="media-article-title">How Los Angeles College of Chiropractic uses FSTT® in training and assessment</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.cleveland.edu/cukc-investment-in-technology-continues/" target="_blank" rel="noopener">
-                <span class="media-article-source">Cleveland University–Kansas City</span>
-                <span class="media-article-title">CUKC Investment in Technology Continues</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.cleveland.edu/cleveland-university-kansas-city-investing-in-advanced-technology-chiropractic-education-research/" target="_blank" rel="noopener">
-                <span class="media-article-source">Cleveland University–Kansas City</span>
-                <span class="media-article-title">CUKC invests in advanced technology for chiropractic education and research</span>
-                <span aria-hidden="true">↗</span>
+                <img class="media-article-image" src="media/article-thumbnails/scu-fstt-lab.webp"
+                  width="256" height="176" alt="" loading="lazy" decoding="async">
+                <span class="media-article-details">
+                  <span class="media-article-title">Los Angeles College of Chiropractic uses Force Sensing Table Technology to improve clinician training and assessment, along with treatment for patients</span>
+                  <span class="media-article-meta">
+                    <span class="media-article-source">Southern California University of Health Sciences</span>
+                    <time class="media-article-date" datetime="2023-08-07">August 7, 2023</time>
+                  </span>
+                </span>
+                <span class="media-article-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href="https://www.chiroeco.com/northeast-colleges-hands-on-learning-technology-sets-bar-for-chiropractic-education/" target="_blank" rel="noopener">
-                <span class="media-article-source">Chiropractic Economics</span>
-                <span class="media-article-title">Northeast College’s hands-on learning Technology sets bar for chiropractic education</span>
-                <span aria-hidden="true">↗</span>
+                <img class="media-article-image" src="media/article-thumbnails/chiropractic-economics.webp"
+                  width="196" height="256" alt="" loading="lazy" decoding="async">
+                <span class="media-article-details">
+                  <span class="media-article-title">Northeast College’s hands-on learning Technology sets bar for chiropractic education</span>
+                  <span class="media-article-meta">
+                    <span class="media-article-source">Chiropractic Economics</span>
+                    <time class="media-article-date" datetime="2022-11-21">November 21, 2022</time>
+                  </span>
+                </span>
+                <span class="media-article-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href="https://www.northeastcollege.edu/news/northeast-college-opens-fast-lab" target="_blank" rel="noopener">
-                <span class="media-article-source">Northeast College of Health Sciences</span>
-                <span class="media-article-title">Northeast College’s hands-on learning Technology sets bar for chiropractic education</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.logan.edu/logan-acquires-state-of-the-art-assessment-tool/" target="_blank" rel="noopener">
-                <span class="media-article-source">Logan University</span>
-                <span class="media-article-title">Logan adds a force-sensing table to its simulation lab</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://centreforfacdev.ca/exploring-institutional-membership-with-the-canadian-memorial-chiropractic-college/" target="_blank" rel="noopener">
-                <span class="media-article-source">Centre for Faculty Development</span>
-                <span class="media-article-title">Exploring Institutional Membership with the Canadian Memorial Chiropractic College</span>
-                <span aria-hidden="true">↗</span>
+                <img class="media-article-image" src="media/article-thumbnails/northeast-fast-lab.webp"
+                  width="256" height="171" alt="" loading="lazy" decoding="async">
+                <span class="media-article-details">
+                  <span class="media-article-title">Adjusting for the Future: Northeast College Opens FAST Lab Featuring Latest Technologies</span>
+                  <span class="media-article-meta">
+                    <span class="media-article-source">Northeast College of Health Sciences</span>
+                    <time class="media-article-date" datetime="2022-10-14">October 14, 2022</time>
+                  </span>
+                </span>
+                <span class="media-article-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href="https://healthcareguys.com/2022/08/29/the-latest-technologies-transforming-chiropractic-care/" target="_blank" rel="noopener">
-                <span class="media-article-source">The Healthcare Guys</span>
-                <span class="media-article-title">The Latest Technologies Transforming Chiropractic Care</span>
-                <span aria-hidden="true">↗</span>
+                <img class="media-article-image" src="media/article-thumbnails/healthcare-guys.webp"
+                  width="256" height="171" alt="" loading="lazy" decoding="async">
+                <span class="media-article-details">
+                  <span class="media-article-title">The Latest Technologies Transforming Chiropractic Care</span>
+                  <span class="media-article-meta">
+                    <span class="media-article-source">The Healthcare Guys</span>
+                    <time class="media-article-date" datetime="2022-08-29">August 29, 2022</time>
+                  </span>
+                </span>
+                <span class="media-article-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cleveland.edu/cukc-investment-in-technology-continues/" target="_blank" rel="noopener">
+                <img class="media-article-image" src="media/article-thumbnails/cukc-techniques-lab.webp"
+                  width="256" height="171" alt="" loading="lazy" decoding="async">
+                <span class="media-article-details">
+                  <span class="media-article-title">CUKC Investment in Technology Continues</span>
+                  <span class="media-article-meta">
+                    <span class="media-article-source">Cleveland University–Kansas City</span>
+                    <time class="media-article-date" datetime="2020-12-15">December 15, 2020</time>
+                  </span>
+                </span>
+                <span class="media-article-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cleveland.edu/cleveland-university-kansas-city-investing-in-advanced-technology-chiropractic-education-research/" target="_blank" rel="noopener">
+                <img class="media-article-image" src="media/article-thumbnails/cukc-fstt-training.webp"
+                  width="256" height="217" alt="" loading="lazy" decoding="async">
+                <span class="media-article-details">
+                  <span class="media-article-title">Cleveland University-Kansas City Investing in Advanced Technology to Drive Chiropractic Education, Research</span>
+                  <span class="media-article-meta">
+                    <span class="media-article-source">Cleveland University–Kansas City</span>
+                    <time class="media-article-date" datetime="2020-05-28">May 28, 2020</time>
+                  </span>
+                </span>
+                <span class="media-article-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.logan.edu/logan-acquires-state-of-the-art-assessment-tool/" target="_blank" rel="noopener">
+                <img class="media-article-image" src="media/article-thumbnails/logan-force-table.webp"
+                  width="256" height="174" alt="" loading="lazy" decoding="async">
+                <span class="media-article-details">
+                  <span class="media-article-title">Logan Acquires State-of-the-Art Assessment Tool</span>
+                  <span class="media-article-meta">
+                    <span class="media-article-source">Logan University</span>
+                    <time class="media-article-date" datetime="2019-06-13">June 13, 2019</time>
+                  </span>
+                </span>
+                <span class="media-article-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
           </ul>

@@ -17,7 +17,7 @@
     nav a { text-decoration: none }
     nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: .5rem }
     #menu { display: none }
-    .overview { background: radial-gradient(ellipse at 12% 100%, var(--banner-glow), var(--banner-green) 65%); color: var(--white) }
+    .overview, .compare-band { background: radial-gradient(ellipse at 12% 100%, var(--banner-glow), var(--banner-green) 65%); color: var(--white) }
     .overview-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; padding-block: clamp(3rem, 5.5vw, 5.5rem) }
     .title-block:before { display: block; content: ""; width: 3rem; height: 2px; margin-bottom: 1.8rem; background: var(--brand-soft) }
     h2 { line-height: 1.12 }
@@ -76,8 +76,19 @@
       padding-top: 1.5rem;
     }
     .dual .package .specs { grid-template-columns: minmax(0, 65ch) }
-    .compare-band { background: var(--brand-dark); color: var(--white); padding-block: clamp(2rem, 4vw, 4rem) }
+    .compare-band { padding-block: clamp(2rem, 4vw, 4rem) }
     .compare-band .comparison { border: none; background: transparent; padding: 0 }
+    .teaching-lab { margin: clamp(1.5rem, 3vw, 2.5rem) auto 0; max-width: 62rem }
+    .teaching-lab img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 7;
+      object-fit: cover;
+      object-position: center 74%;
+      border-radius: 7px;
+    }
+    .teaching-lab figcaption { margin-top: .55rem; font-size: .92rem }
     .package .specs section { padding: 0; border: none }
     .package-title h2 { max-width: 11em }
     .package-title p, .product p { margin-top: 1rem }
@@ -114,6 +125,7 @@
       .title-block:before { margin-bottom: 1rem }
       .comparison { padding: 1rem .85rem }
       .comparison h2 { margin-bottom: 1rem }
+      .teaching-lab img { aspect-ratio: 4 / 3 }
       table { font-size: .94rem }
       thead th { font-size: .89rem }
       th:first-child { width: 48% }
@@ -144,7 +156,7 @@
     }
     @media print {
       .bar { display: none }
-      .overview, .comparison, .dual { background: white; color: black }
+      .overview, .compare-band, .comparison, .dual { background: white; color: black }
       thead th, td, .absent { color: black }
       .wrap { width: 100% }
       .overview-grid, .warranty, .separate { padding-block: 1rem }
@@ -243,6 +255,10 @@
             </tbody>
           </table>
         </section>
+        <figure class="teaching-lab">
+          <img src="media/packages-teaching-lab.webp" width="1600" height="1067" alt="Rows of treatment tables, mannequins and wall-mounted feedback monitors in the CMCC teaching lab." loading="lazy" decoding="async">
+          <figcaption>FSTT® stations in CMCC’s Treatment Skills Development Lab</figcaption>
+        </figure>
     </div></div>
     <section class="wrap warranty">
       <h2>Warranty Coverage</h2>
